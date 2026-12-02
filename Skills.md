@@ -1,0 +1,2 @@
+- NVIDIA cmake structure skill 
+  - https://github.com/NVIDIA/IsaacCapture/blob/main/cmake/cmake-structure.md
