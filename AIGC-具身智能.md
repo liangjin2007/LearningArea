@@ -1,4 +1,4 @@
-<img width="1163" height="453" alt="image" src="https://github.com/user-attachments/assets/46622b09-0149-4bd4-8f39-ac59adab51b2" />## VLA
+## VLA
 - 从视频通过**DexMimicGen**生成轨迹数据称为**神经轨迹**
 
 
