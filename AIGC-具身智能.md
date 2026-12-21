@@ -289,10 +289,39 @@ Record - each demonstration is saved as a dataset: synchronized camera video plu
 Train - a policy (the neural network that will control the robot) learns to imitate your demonstrations.
 Deploy - run the trained policy on the robot and watch it complete the task on its own.
 
-在开始安装之前，先看看数据集长啥样。
-
 
 ```
+
+
+LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封装（`gymnasium>=1.1.1` 是核心依赖）。具体 benchmark 接入的是各自第三方框架：
+
+| Benchmark | 配置类 | 底层仿真框架 |
+|---|---|---|
+| LIBERO / LIBERO-plus | `LiberoEnv` | MuJoCo（robosuite 的 `OffScreenRenderEnv`） |
+| Meta-World | `MetaworldEnv` | MuJoCo（`metaworld==3.0.0`） |
+| RoboCasa | `RobocasaEnv` | MuJoCo + robosuite |
+| VLABench | `VLABenchEnv` | MuJoCo / dm_control |
+| RoboTwin 2.0 | `RoboTwinEnvConfig` | SAPIEN（非 MuJoCo） |
+| RoboMME | `RoboMMEEnv` | ManiSkill / SAPIEN |
+| PushT | `PushtEnv`（`gym-pusht`） | pymunk（2D） |
+| ALOHA | `AlohaEnv`（`gym-aloha`） | MuJoCo |
+| IsaacLab Arena | `IsaaclabArenaEnv` | Isaac Sim / IsaacLab（通过 EnvHub 外部仓库 `nvidia/isaaclab-arena-envs` 加载） |
+
+主仓内主流是 **MuJoCo**，其次是 SAPIEN，IsaacLab/Isaac Sim 目前只是 EnvHub 这一外部评测集成。当前 `main` 没有自研的 `lerobot.sim` 包（`src/lerobot` 下只有 `envs/`）。
+
+
+- Q: Env/环境的概念其实是包含模拟器的，是吧？
+对。在 LeRobot 里，相关概念是分层的：
+
+- **Simulator（物理/渲染引擎）**：MuJoCo、SAPIEN、Isaac Sim、pymunk 等，负责动力学和渲染。
+- **gym.Env（环境实例）**：对模拟器加一层 Gymnasium 接口（`reset()`/`step()`、`observation_space`/`action_space`、`info["is_success"]`）。这是"环境"最直接的实现，LeRobot 的 `envs/*.py` 就是这些 wrapper。默认情况下模拟器就在这个 env 内部。
+- **EnvConfig（环境配置/工厂）**：`src/lerobot/envs/configs.py` 里注册的 `EnvConfig` 子类，只声明任务、特征、action/state 维度等，并通过 `create_envs()` 或 `hub_path` 创建 `gym.vector.VectorEnv`。
+- **EnvHub / HubEnvConfig**：一种特殊 EnvConfig，环境代码不放在本仓，而是从 HF Hub 下载（如 `nvidia/isaaclab-arena-envs`）再加载，相当于把 env（和其背后的模拟器绑定的代码）外置。
+- **EnvProcessor**：把 env 输出的观测转成 LeRobot 的 policy 特征格式，不涉及模拟本身。
+
+所以"环境"通常指 gym.Env（包含或调用模拟器），而 `EnvConfig` 是它的配置与创建入口；最底层模拟器可以是独立的、甚至跨进程/需要特定 GPU 环境（如 Isaac Sim）。
+
+
 
 ## Linker-Lerobot
 基于Lerobot v0.6.1
