@@ -45,7 +45,36 @@ while not episode_done:
     episode_done = terminated or truncated
 env.close()
 ```
+- ** Episodes, Transitions, and Rollouts **
+```
+A transition: (ot, at, r_t+1, o_t+1, terminated_t+1, truncated_t+1), 把策略观察到的，策略做的， 做这个动作会拿到的reward, 为什么交互contunued or neded。
 
+A episode: a sequence of transitions from a reset to a termination/truncation.
+
+A rollout: batch of recent transitions.用来更新策略。 可以不是一条episode, 可以是part of a long episode, several short episodes or an episode boundary folloed by data from a reset.
+    do, do, do , end, reset, do, do, do, do
+```
+- Rewards and Behaviors
+```
+reward: Gt = r_t+1 + gamma r_t+2 + gamma^2 r_t+3 + ...
+theta* = arg max E[G0]
+reward shaping: 
+```
+- Value Functions and Advantage Estimation
+```
+state-value function: V^pi(st) = E_pi [Gt|st]
+action-value function: Q^pi(st, at) = E_pi[Gt|st, at]
+the difference between them is the advantage: A^pi(st, at) = Q^pi(st, at) - V^pi(st)
+    正的advantage意味着action at会让结果更好。
+    负的advantage意味着action at会让结果更差。
+poligy-gradient methods:
+actor-critic method(比如PPO)
+    学习一个critic V_\pi
+
+
+    
+
+```
 
 ## VLA
 - [1.GR00T-N1](#1GR00T-N1)
