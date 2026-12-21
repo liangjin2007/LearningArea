@@ -1,7 +1,7 @@
 ## IsaacLab 3
 - [Gettting Started With Isaac Lab 3](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html)
 ### Robot Learning Foundamentals
-- State and Observation
+#### State and Observation
 ```
 Observations: information available to the robot. What is State(robot and environment at a particular monent)? What is the difference between state and observation? ot ~ p(. | st)
 Actions: commands that the policy can issue.
@@ -34,7 +34,7 @@ state-based policy and camera-based policy
 sparse reward
 reward progress
 ```
-### Reinforcement Learning
+#### Reinforcement Learning
 - IsaacLab build upon Gymnasium environment API
 ```python
 observations, info = env.reset()
@@ -91,7 +91,7 @@ for iteration in range(number_of_iterations):
     update_critic(critic, rollout, returns)
 ```
 
-### Proximal Policy Optimization
+#### Proximal Policy Optimization
 ```
 RSL-RL, 它支持PPO实现
 
@@ -135,6 +135,20 @@ Smoke Test （A short trial run）
 
 ```
 
+#### Reward Design and Evaluation
+```
+task-success criterion
+reward
+reward shaping: approaching, aligning, meshing, seating, effort
+penalizes
+```
+#### Policy Distillation
+```
+Imagine you train a strong policy in simulation that knows the exact pose of every object. How would you use this policy on a physical robot that only has access to camera images and joint measurements? Policy distillation lets you use the simulation-only policy as a teacher for a new student policy whose observations are available on the physical robot.
+```
+<img width="1100" height="921" alt="image" src="https://github.com/user-attachments/assets/8b12d96b-471c-4519-ba67-ffb0e41e1624" />
+- Distillation Loop
+<img width="811" height="726" alt="image" src="https://github.com/user-attachments/assets/dbf6bc5b-f101-4918-934d-c6229b7d6e5d" />
 
 ## VLA
 
