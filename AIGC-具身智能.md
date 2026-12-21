@@ -79,13 +79,17 @@ actor-critic method(比如PPO)
 exploration(从一个分布中获取action) and exploitation(总选最好的action)
 ```
 
-- ![Learning Loop](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/_images/rl-learning-loop.svg)
-
-
-
-
-
-
+- **Learning Loop**
+![Learning Loop](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/_images/rl-learning-loop.svg)
+```python
+actor = initialize_policy_randomly()
+critic = initialize_value_function_randomly()
+for iteration in range(number_of_iterations):
+    rollout = collect_parallel_experience(envs, actor)
+    returns, advantages = estimate_returns_and_advantages(rollout, critic)
+    update_actor(actor, rollout, advantages)
+    update_critic(critic, rollout, returns)
+```
 
 ## VLA
 - [1.GR00T-N1](#1GR00T-N1)
