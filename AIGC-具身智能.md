@@ -186,7 +186,7 @@ Adaptation or fine-tuning
 
 它推荐使用Automatic setup with uv (recommended) 这个部分。
 
-具体安装步骤：
+Windows上具体安装步骤：
     以管理员身份打开powershell
 
     Enable Windows long-path support before cloning. In an elevated PowerShell window, run:
@@ -204,7 +204,19 @@ Adaptation or fine-tuning
         uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp
         这个命令开始安装虚拟环境，具体日志如下：（大概需要5分钟以上）
             Creating virtual environment at: .venv                                                                                                                                                                                                                                                      Building isaaclab-assets @ file:///D:/IsaacLab/source/isaaclab_assets                                                                                                                                                                                                                       Building isaaclab @ file:///D:/IsaacLab/source/isaaclab                                                                                                                                                                                                                                     Building isaaclab-contrib @ file:///D:/IsaacLab/source/isaaclab_contrib                                                                                                                                                                                                                     Building isaaclab-experimental @ file:///D:/IsaacLab/source/isaaclab_experimental                                                                                                                                                                                                           Building isaaclab-newton @ file:///D:/IsaacLab/source/isaaclab_newton                                                                                                                                                                                                                       Building isaaclab-neural @ file:///D:/IsaacLab/source/isaaclab_neural                                                                                                                                                                                                                       Building isaaclab-isaacsim @ file:///D:/IsaacLab/source/isaaclab_isaacsim                                                                                                                                                                                                                   Building isaaclab-ov @ file:///D:/IsaacLab/source/isaaclab_ov                                                                                                                                                                                                                               Building isaaclab-ppisp @ file:///D:/IsaacLab/source/isaaclab_ppisp                                                                                                                                                                                                                         Building isaaclab-tasks @ file:///D:/IsaacLab/source/isaaclab_tasks                                                                                                                                                                                                                         Building isaaclab-rl @ file:///D:/IsaacLab/source/isaaclab_rl                                                                                                                                                                                                                               Building isaaclab-tasks-experimental @ file:///D:/IsaacLab/source/isaaclab_tasks_experimental                                                                                                                                                                                               Building isaaclab-visualizers @ file:///D:/IsaacLab/source/isaaclab_visualizers 
+
+
+Linux(WSL2)上具体安装步骤
+    以管理员身份打开powershell
+    wsl: 连到WSL
+    cd到IsaacLab所在源码
+    安装uv
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+        会安装到/home/liangjin/.local/bin
+    起一个newton_mjwarp
+        uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp
 ```
+#### 生成项目
 
 
 
@@ -252,6 +264,101 @@ env = env_builder.make_registered()
 env.reset()
 Python callers set builder options directly on ArenaEnvBuilderCfg. Runner scripts continue to accept the same options as CLI flags, such as --num_envs 4 --seed 7, and translate them into an ArenaEnvBuilderCfg before building the environment.
 ```
+
+## Lerobot
+```
+LeRobot aims to provide models, datasets, and tools for real-world robotics in PyTorch. The goal is to lower the barrier to entry so that everyone can contribute to and benefit from shared datasets and pretrained models.
+
+🤗 A hardware-agnostic, Python-native interface that standardizes control across diverse platforms, from low-cost arms (SO-100) to humanoids.
+🤗 A standardized, scalable LeRobotDataset format (Parquet + MP4 or images) hosted on the Hugging Face Hub, enabling efficient storage, streaming and visualization of massive robotic datasets.
+🤗 State-of-the-art policies that have been shown to transfer to the real-world ready for training and deployment.
+🤗 Comprehensive support for the open-source ecosystem to democratize physical AI.
+```
+
+### 文档
+#### Get Started
+```
+Teleoperate → Record → Train → Deploy
+
+Teleoperate - control the robot yourself (with a leader arm, keyboard, or phone) so it can learn from your movements.
+Record - each demonstration is saved as a dataset: synchronized camera video plus the actions you took.
+Train - a policy (the neural network that will control the robot) learns to imitate your demonstrations.
+Deploy - run the trained policy on the robot and watch it complete the task on its own.
+
+在开始安装之前，先看看数据集长啥样。
+
+
+```
+
+## Linker-Lerobot
+基于Lerobot v0.6.1
+
+- 与lerobot v0.6.1的比较
+```
+已确认：`D:\robots\lerobot` 现在是干净的 `v0.6.1`（`7e241bd630a3719a56157a497ce5d08f244784f1`），与 `provenance/upstream-changes.json` 记录的基线完全一致。之前由于直接使用仓库里的 `v0.6.1` 标签进行对比，结论不变；如果你此前看过对比结果，重新核对后的精确统计如下：
+
+- 上游 v0.6.1：1006 个文件；本仓库 HEAD：1926 个文件。
+- 新增 **1248** 个，修改 **210** 个，删除 **328** 个。
+- `src/lerobot` 下：
+  - 原地修改 **58** 个源码文件（非 md/mdx），另有 **26** 个 `.md/.mdx` 文档被修改；
+  - 新增 **108** 个文件（如 `policies/pi05/native_alignment/*`、`policies/rtc/protocol.py`、`utils/training_hooks.py`、`robots/so100_follower/*`、`rl/vine` 等）；
+  - 删除 **0** 个——上游核心源码全部保留。
+- 新增的 Linker 实现主要在：
+  - `src/linker_lerobot/`：407 个文件；
+  - `src/lerobot_robot_linker/`、`src/lerobot_camera_linker/`、`src/lerobot_teleoperator_linker/`：3 个插件发现 shim；
+  - `tests/linker/`：186 个测试；`web/`：108 个；`scripts/`：113 个；`docs/`：83 个。
+- 被删除的 328 个文件全部在 `src/lerobot` 之外，主要是上游文档站 `docs/source/*`、`docker/*`、部分 `tests/` 和 `examples/`、`uv.lock`、`setup.py`，属于为精简仓库而删减的周边内容。
+- 被修改的 `src/lerobot` 源码可分为几组：
+  - 插件/运行时身份：`utils/import_utils.py`、`__init__.py`、`__version__.py`
+  - 训练集成：`utils/training_hooks.py`(新)、`common/train_utils.py`、`configs/train.py`、`scripts/lerobot_train.py`
+  - PI05/RTC/推理：`policies/pi05/*`、`policies/rtc/*`、`async_inference/policy_server.py`、`policies/factory.py`
+  - 数据与 processor：`datasets/lerobot_dataset.py`、`dataset_writer.py`、`video_utils.py`、`processor/normalize_processor.py`、`tokenizer_processor.py`
+  - 共享运行与 RL/设备兼容：`utils/robot_utils.py`、`utils/utils.py`、`rl/*`、`robots/so_follower/robot_kinematic_processor.py`、`teleoperators/*`
+- 顶层修改：`pyproject.toml`、`Makefile`、`MANIFEST.in`、`README.md`、`LICENSE`/`SECURITY.md`/`CONTRIBUTING.md`、`.gitignore`、`.github/workflows/*` 等。
+
+也就是说：和 v0.6.1 对齐后，可以明确地看到本仓库的做法是**完整保留上游核心代码，仅在约 58 个上游源文件上做必要改造，再以独立命名空间 `linker_lerobot` + 三个插件 shim 的形式接入灵心巧手相关设备、采集、转换、训练和仿真能力**。
+```
+
+-  本仓库对 LeRobot v0.6.1 的修改集中在少数地方，主要建立在它原有的一组**可扩展架构**上。按依赖程度，可以归纳为以下 9 类：
+
+| 上游设计 / 扩展点 | 上游关键位置 | 本仓库如何利用 |
+|---|---|---|
+| **1. 设备抽象基类 + 配置类绑定设备名** | `src/lerobot/robots/robot.py`、`robots/config.py`、`cameras/camera.py`、`cameras/configs.py`、`teleoperators/teleoperator.py`、`teleoperators/config.py` | 实现 `LinkerArmHandRobot(Robot)`、`Ros2ImageCamera(Camera)`、`LinkerKeyboardTeleop(Teleoperator)`、`LinkerPicoTeleop(Teleoperator)` 等；按上游约定声明 `config_class` / `name` / `observation_features` / `action_features` / `connect` / `get_observation` / `send_action` 等接口；配置类通过 `RobotConfig` / `CameraConfig` / `TeleoperatorConfig` 的 `draccus.ChoiceRegistry` 注册为 `linker_arm_hand`、`ros2_image`、`linker_pico` 等 `.type` 名称 |
+| **2. draccus 组合配置 + CLI 解析** | `src/lerobot/robots/config.py:RobotConfig`、`configs/parser.py:382 wrap()`、各 CLI 的 `@dataclass Config` + `@parser.wrap()` | 复用 `--robot.type=... --robot.arm.type=... --robot.hand.type=... --robot.cameras=...` 这种嵌套配置；Linker 自己又套了一层 `ArmConfig` / `HandConfig` ChoiceRegistry；station / teleop / task / simulation 配置均以 JSON/TOML 交给 `draccus.parse` 和 `parser.wrap` 加载；新增 `linker-lerobot-*` 入口并直接复用 `lerobot-*` 标准 CLI |
+| **3. 第三方插件自动发现机制** | `src/lerobot/utils/import_utils.py:223 register_third_party_plugins()`（按发行包名前缀 `lerobot_robot_*` / `lerobot_camera_*` / `lerobot_teleoperator_*` 及 policy/env 导入） | 新增三个只做 `import linker_lerobot.*` 的 shim 包 `lerobot_robot_linker`、`lerobot_camera_linker`、`lerobot_teleoperator_linker`，让上游插件导入机制自动触发 Linker 配置类注册；同时扩展出 `lerobot.plugins` entry point 组、包名 `-`→`_` 规范化和 `register_third_party_devices()` 兼容函数（`src/lerobot/utils/import_utils.py:250` 起） |
+| **4. `ChoiceRegistry` 到实现的自动工厂** | `src/lerobot/utils/import_utils.py:158 make_device_from_device_class()`：由 `XxxConfig` 推导 `Xxx` 类名并从同一模块附近导入、实例化；上游工厂的 `else` 分支会回退到这里 | 这是 Linker 设备**不需要修改上游 `make_robot_from_config` 等 if/elif 分支**的关键：`LinkerArmHandRobotConfig → LinkerArmHandRobot`、`Ros2ImageCameraConfig → Ros2ImageCamera`、`LinkerGamepadTeleopConfig → LinkerGamepadTeleop` 等按命名约定自动实例化；这也是三个 shim 只需做注册导入的原因 |
+| **5. 统一 feature 字典契约** | `Robot.observation_features` / `action_features`，`src/lerobot/lerobot_types.py`（`RobotAction` / `RobotObservation` / `TransitionKey`），`utils/feature_utils.py:47 hw_to_dataset_features()`、`:110 build_dataset_frame()` | `LinkerArmHandRobot` 把臂 + 灵心巧手统一展开成上游 feature 字典（`{side}_arm.*`、`{side}_hand.*`、`{side}_hand.*.force`、EE、图像键），使数据集统计、policy 输入输出、MCAP 转换、校验脚本都直接沿用上游的 feature 构建逻辑；action 仅暴露关节目标，保证 record / convert / train 一致 |
+| **6. 可组合、可序列化的 Processor Pipeline** | `src/lerobot/processor/pipeline.py:66 ProcessorStepRegistry`、`:150 ProcessorStep`、`:261 DataProcessorPipeline`、`processor/converters.py`（Transition 与 RobotAction 互转）、`processor/factory.py` | Linker 的动作转换全部做成 `RobotActionProcessorStep` 并注册：`linker_ee_delta_to_joints`、`linker_hand_command`、`linker_safety_clamp`、`linker_fill_missing_targets`（`src/linker_lerobot/processor/*.py`）；在 `processor/factory.py:make_linker_processors()` 组装成上游 `record_loop` 的三条管线（teleop action / robot action / observation）；`DataProcessorPipeline` 继承 `HubMixin`、带 `state_dict`/`from_pretrained`，因此这些步骤还能随 policy 一起持久化和加载 |
+| **7. 采集主循环与数据集写入设计** | `scripts/lerobot_record.py:228 record_loop()`（观测→teleop→processor→`send_action`→`add_frame`）、`LeRobotDataset.create()/resume()/add_frame()/save_episode()`、`datasets/dataset_writer.py` 的异步视频编码和分片写入、`datasets/compute_stats.py`、`video_utils.py` | `src/linker_lerobot/recording/session.py` 明确声明其每 tick 逻辑“mirrors `record_loop`”；`ControlLoop` 复用同一 processor 触发和关节目标下发语义；MCAP 与 direct 两种录制模式最终都落到上游 `LeRobotDataset` v3.0 存储、`DatasetWriter` 和统计/视频流程；`convert/lerobot_adapter.py` 通过检查 `LeRobotDataset.create` 签名做版本兼容适配 |
+| **8. 策略/训练/异步推理的框架化结构** | `policies/pretrained.py:PreTrainedPolicy`、`policies/factory.py:make_policy()/make_pre_post_processors()`、`configs/train.py:TrainPipelineConfig`、`common/train_utils.py:save_checkpoint()`、`scripts/lerobot_train.py`、`async_inference/policy_server.py:PolicyServer`、`async_inference/helpers.py`、`transport` 的 gRPC/protobuf | Linker 基本不改训练循环骨架，而是在 `TrainPipelineConfig`/`save_checkpoint`/`lerobot_train` 上挂 **training hooks**（新增 `utils/training_hooks.py`，entry point `lerobot.training_hooks:default`）写硬件契约；在 policy 层复用 `make_policy` 和 pre/post processor 机制扩展 PI05 容量、原生对齐、RTC；在 async inference 层沿用 `PolicyServer` 服务和 gRPC 协议，新增 RTC 协商/会话/预热和可注入的 `TelemetrySink` |
+| **9. 可选依赖隔离与错误/校准约定** | `pyproject.toml` extras、`utils/import_utils.py:is_package_available()/require_package()`、`utils/errors.py`、`Robot/Teleoperator` 的 `calibration_dir` 约定、`TeleopEvents` | Linker 新增 `ros2`、`web`、`pico`、`linker`、`sim_workbench` 等 extras；所有 ROS/SDK 导入放在函数或类内部以便 mock 和 core 环境运行；沿用上游 `DeviceAlreadyConnectedError`、`DeviceNotConnectedError`、`precise_sleep`、校准目录结构；扩展 `TeleopEvents` 时另建 `teleoperators/contract.py` 而不破坏基类 |
+
+## 上游设计无法覆盖、因此不得不在原地修改的地方
+
+之所以只修改了约 58 个上游源码文件，是因为有几个需求在 v0.6.1 中**没有扩展点**：
+
+1. **插件入口缺少 entry point 组**：只有按包名前缀导入，故在 `import_utils.py` 增加 `lerobot.plugins` 支持。
+2. **训练/checkpoint 没有生命周期钩子**：上游没有 `prepare` / `save_checkpoint` 扩展点，故新增 `lerobot.training_hooks` 并改 `train.py`、`train_utils.py`、`lerobot_train.py`。
+3. **PI05 / RTC 协议与数值实现耦合在策略内部**：为支持硬件动作容量（灵心巧手关节维度）、OpenPI JAX 对齐、RTC 前缀训练与引导执行，只能直接改 `policies/pi05/*`、`policies/rtc/*`。
+4. **异步推理服务没有遥测注入点**：在 `async_inference/policy_server.py` 等加入 `TelemetrySink`。
+5. **数据集/媒体管线需要适配 Linker 录制与转换**：直接修改 `lerobot_dataset.py`、`dataset_writer.py`、`video_utils.py`、`compute_stats.py` 等，并增加向后兼容模块。
+
+总体而言，本仓库主要依赖的是 LeRobot v0.6.1 的 **配置驱动 + ChoiceRegistry + 命名约定自动实例化 + 插件自动发现 + feature 字典契约 + Processor Pipeline + LeRobotDataset/Policy/AsyncInference 框架**；它自身则把“灵心巧手”放在同一套 `Robot/Action/Observation` 抽象和上游数据格式之内，因此能够复用 `lerobot-record`、训练、评估和转换生态，只在确实缺少钩子的策略、训练和推理内部做最小侵入修改。
+
+
+
+- 代码结构图
+<img width="2700" height="2340" alt="code-structure" src="https://github.com/user-attachments/assets/4670b411-90f8-49e6-9986-e6f137bcb879" />
+
+
+
+
+
+
+
+
+
+
 
 
 ## VLA
