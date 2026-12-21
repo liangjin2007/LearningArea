@@ -1,3 +1,31 @@
+## IsaacLab 3
+- [Gettting Started With Isaac Lab 3](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html)
+### Robot Learning Foundamentals
+- State and Observation
+```
+Observations: information available to the robot. What is State(robot and environment at a particular monent)? What is the difference between state and observation? ot ~ p(. | st)
+Actions: commands that the policy can issue.
+Policies: functions that select actions based on observations.
+Tasks: descriptions of the environment, goals, and the robot.
+
+MDP
+train a teacher policy
+train a camera policy
+
+```
+- Actions and Commands
+```
+policy action at
+command send to actuator ut
+at ~ policy(. | ot), ut = g(at, st)
+    for example, action = 0.5, target = 0.5 * scale + initial_position. Then a low-level joint controller convert that target into effort.
+st+1 ~ p(. | st, ut) 
+
+two different physical states produce the same observation? Yes    ????
+state-based policy and camera-based policy
+```
+### Forms of Learning
+
 ## VLA
 - [1.GR00T-N1](#1GR00T-N1)
 
