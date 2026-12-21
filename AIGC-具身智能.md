@@ -91,7 +91,7 @@ for iteration in range(number_of_iterations):
     update_critic(critic, rollout, returns)
 ```
 
-- Proximal Policy Optimization
+### Proximal Policy Optimization
 ```
 RSL-RL, 它支持PPO实现
 
@@ -111,12 +111,31 @@ A positive A^^_t means the sampled action did better than the critic expected. T
 
 Episode endings matter to this calculation. A true terminal state (i.e., success or failure) has no future reward to estimate, so the return does not bootstrap beyond it. A time-limit truncation may still have future value. The environment wrapper and RL library must preserve that distinction.
 ```
-- The clipped PPO Update
+- The Clipped PPO Update
 ```
 ratio(theta) = new policy概率/old policy概率
 之前有优化 ratio(theta) * A^^_t, 但这会导致一个batch让策略改变太大。然后就出现PPO-Clip，它 adds a guardrail for this:
 ```
 <img width="489" height="59" alt="image" src="https://github.com/user-attachments/assets/1b410150-372e-46ef-b000-28d5bacd0ac0" />
+
+- 监控什么 ？
+```
+Smoke Test （A short trial run）
+用来验证是否能创建环境， 收集a rollout, run PPO updates, and write a checkpoint>
+
+看Retrun and Reward Terms
+看Task Metrics: grasp, lift, insertion and stable-placement success
+看KL Divergence
+    KL divergence shows how far the updated policy moved from the rollout policy. A sudden increase can indicate an unstable update.
+看Entropy and Action Standard Deviation
+    Entropy and action standard deviation describe exploration. A rapid collapse can leave the actor stuck; persistently high noise can prevent precise grasping or insertion.
+看Value Loss
+    Value loss shows how well the critic fits its return targets. A spike can follow a change in behavior, but persistent growth or non-finite values requires investigation.
+看Episode Length and Ending Reasons
+
+```
+
+
 ## VLA
 
 - [1.GR00T-N1](#1GR00T-N1)
