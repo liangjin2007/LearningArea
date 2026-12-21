@@ -150,6 +150,43 @@ Imagine you train a strong policy in simulation that knows the exact pose of eve
 - Distillation Loop
 <img width="811" height="726" alt="image" src="https://github.com/user-attachments/assets/dbf6bc5b-f101-4918-934d-c6229b7d6e5d" />
 
+
+#### Simulation to Reality
+```
+simulation-to-reality gap, also called reality gap. 
+Sim-to-real and sim2real.
+Sucessful transfer 取决于robot, sensors, control timing, contact behavior, training conditions, and the performance required.
+performance gap. 比如成功率差异
+```
+
+- Locate the Gap
+```
+Dynamics, 
+Observations
+Actuation and control: motor strength, backlash, command filtering, and control delay change
+Task setup: object pose,  geometry, fixtures, and reset accuracy change the situations
+```
+- Closing the Reality Gap.
+```
+System identification
+Domain randomization
+Observation augmentation
+Robust policy design
+Adaptation or fine-tuning
+```
+
+#### Robot Learning Workflows
+
+<img width="1100" height="370" alt="image" src="https://github.com/user-attachments/assets/c8182501-cd79-4f11-98c5-7d5fb0302749" />
+
+### IsaacLab Basics
+
+
+
+
+
+
+
 ## VLA
 
 - [1.GR00T-N1](#1GR00T-N1)
