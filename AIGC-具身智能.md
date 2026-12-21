@@ -186,26 +186,6 @@ Adaptation or fine-tuning
 
 它推荐使用Automatic setup with uv (recommended) 这个部分。
 
-Windows上具体安装步骤：
-    以管理员身份打开powershell
-
-    Enable Windows long-path support before cloning. In an elevated PowerShell window, run:
-        New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
-    先装uv: 
-        powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-        这个命令把uv.exe装在了C:\Users\Administrator\.local\bin
-
-    下载源码
-        git clone git@github.com:isaac-sim/IsaacLab.git --branch main
-        cd IsaacLab
-        git checkout tags/v3.1.0
-    
-    :: Newton backend without Isaac Sim
-        uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp
-        这个命令开始安装虚拟环境，具体日志如下：（大概需要5分钟以上）
-            Creating virtual environment at: .venv                                                                                                                                                                                                                                                      Building isaaclab-assets @ file:///D:/IsaacLab/source/isaaclab_assets                                                                                                                                                                                                                       Building isaaclab @ file:///D:/IsaacLab/source/isaaclab                                                                                                                                                                                                                                     Building isaaclab-contrib @ file:///D:/IsaacLab/source/isaaclab_contrib                                                                                                                                                                                                                     Building isaaclab-experimental @ file:///D:/IsaacLab/source/isaaclab_experimental                                                                                                                                                                                                           Building isaaclab-newton @ file:///D:/IsaacLab/source/isaaclab_newton                                                                                                                                                                                                                       Building isaaclab-neural @ file:///D:/IsaacLab/source/isaaclab_neural                                                                                                                                                                                                                       Building isaaclab-isaacsim @ file:///D:/IsaacLab/source/isaaclab_isaacsim                                                                                                                                                                                                                   Building isaaclab-ov @ file:///D:/IsaacLab/source/isaaclab_ov                                                                                                                                                                                                                               Building isaaclab-ppisp @ file:///D:/IsaacLab/source/isaaclab_ppisp                                                                                                                                                                                                                         Building isaaclab-tasks @ file:///D:/IsaacLab/source/isaaclab_tasks                                                                                                                                                                                                                         Building isaaclab-rl @ file:///D:/IsaacLab/source/isaaclab_rl                                                                                                                                                                                                                               Building isaaclab-tasks-experimental @ file:///D:/IsaacLab/source/isaaclab_tasks_experimental                                                                                                                                                                                               Building isaaclab-visualizers @ file:///D:/IsaacLab/source/isaaclab_visualizers 
-
-
 Linux(WSL2)上具体安装步骤
     以管理员身份打开powershell
     wsl: 连到WSL
@@ -291,7 +271,7 @@ LeRobot aims to provide models, datasets, and tools for real-world robotics in P
 🤗 Comprehensive support for the open-source ecosystem to democratize physical AI.
 ```
 
-### 文档
+### 文档 https://huggingface.co/docs/lerobot/main/en/index
 #### Get Started
 ```
 Teleoperate → Record → Train → Deploy
@@ -301,7 +281,7 @@ Record - each demonstration is saved as a dataset: synchronized camera video plu
 Train - a policy (the neural network that will control the robot) learns to imitate your demonstrations.
 Deploy - run the trained policy on the robot and watch it complete the task on its own.
 ```
-#### LeRobotDataset v3.0
+#### LeRobotDataset v3.0 https://huggingface.co/docs/lerobot/lerobot-dataset-v3
 ```
 LeRobotDataset v3.0 is a standardized format for robot learning data. It provides unified access to multi-modal time-series data, sensorimotor signals and multi‑camera video, as well as rich metadata for indexing, search, and visualization on the Hugging Face Hub.
 
