@@ -114,11 +114,11 @@ Episode endings matter to this calculation. A true terminal state (i.e., success
 - The clipped PPO Update
 ```
 ratio(theta) = new policy概率/old policy概率
-之前有优化 ratio(theta) * A^^_t, 但这会导致一个batch让策略改变太大。然后就出现PPO-Clip，它 adds a guardrail for this:<img width="489" height="59" alt="image" src="https://github.com/user-attachments/assets/1b410150-372e-46ef-b000-28d5bacd0ac0" />
-
+之前有优化 ratio(theta) * A^^_t, 但这会导致一个batch让策略改变太大。然后就出现PPO-Clip，它 adds a guardrail for this:
 ```
-
+<img width="489" height="59" alt="image" src="https://github.com/user-attachments/assets/1b410150-372e-46ef-b000-28d5bacd0ac0" />
 ## VLA
+
 - [1.GR00T-N1](#1GR00T-N1)
 
 
