@@ -215,14 +215,26 @@ Linux(WSL2)上具体安装步骤
         会安装到/home/liangjin/.local/bin
     起一个newton_mjwarp
         uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp
+    略略略    
 ```
+
 #### 生成项目
 ```
 uv run isaaclab --new
+TODO： 网络问题导致isaaclab无法安装到wsl2上，安装完看看有哪些参数。
 
 三种Run Simulation方式
-    uv run isaaclab zero_agent --task IsaacLabTutorial
+    Workstation: uv run isaaclab zero_agent --task IsaacLabTutorial-Balance-Cartpole --num_envs 16 --max_steps 300 --visualizer newton
+    headless: uv run isaaclab zero_agent --task IsaacLabTutorial-Balance-Cartpole --num_envs 16 --max_steps 300 --visualizer none
+    Browser Viewer: uv run isaaclab zero_agent --task IsaacLabTutorial-Balance-Cartpole --num_envs 16 --max_steps 300 --visualizer Viser  
 ```
+
+- 项目结构和各个文件是干嘛的
+  - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/02-isaac-lab-projects.html#tour-the-generated-project
+
+#### Development WOrkflow
+
+
 
 
 ## IsaacLab-Arena v0.4
@@ -269,7 +281,7 @@ env.reset()
 Python callers set builder options directly on ArenaEnvBuilderCfg. Runner scripts continue to accept the same options as CLI flags, such as --num_envs 4 --seed 7, and translate them into an ArenaEnvBuilderCfg before building the environment.
 ```
 
-## Lerobot
+## Lerobot https://huggingface.co/docs/lerobot/installation?create_venv=conda
 ```
 LeRobot aims to provide models, datasets, and tools for real-world robotics in PyTorch. The goal is to lower the barrier to entry so that everyone can contribute to and benefit from shared datasets and pretrained models.
 
@@ -288,9 +300,25 @@ Teleoperate - control the robot yourself (with a leader arm, keyboard, or phone)
 Record - each demonstration is saved as a dataset: synchronized camera video plus the actions you took.
 Train - a policy (the neural network that will control the robot) learns to imitate your demonstrations.
 Deploy - run the trained policy on the robot and watch it complete the task on its own.
-
-
 ```
+#### LeRobotDataset v3.0
+```
+LeRobotDataset v3.0 is a standardized format for robot learning data. It provides unified access to multi-modal time-series data, sensorimotor signals and multi‑camera video, as well as rich metadata for indexing, search, and visualization on the Hugging Face Hub.
+
+可在huggingface网页上可视化，比如：https://huggingface.co/spaces/lerobot/visualize_dataset?path=/lerobot/svla_so101_pickplace/episode_0
+```
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封装（`gymnasium>=1.1.1` 是核心依赖）。具体 benchmark 接入的是各自第三方框架：
@@ -323,7 +351,7 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 
 
 
-## Linker-Lerobot
+## Linker-Lerobot https://github.com/linkerbot-org/linker-lerobot
 基于Lerobot v0.6.1
 
 - 与lerobot v0.6.1的比较
