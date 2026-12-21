@@ -91,6 +91,33 @@ for iteration in range(number_of_iterations):
     update_critic(critic, rollout, returns)
 ```
 
+- Proximal Policy Optimization
+```
+RSL-RL, 它支持PPO实现
+
+Policy optimization uses the resulting rewards to adjust the policy directly: actions associated with useful outcomes become more likely, while actions associated with unhelpful outcomes become less likely. Over many rollouts, the probability distribution shifts toward action sequences that produce greater cumulative return, which should result in better behaviors.
+The rollout reflects the policy used to collect it. If the policy is drastically changed during an update, the rollout becomes a poor guide to how the new policy behaves. A large update can also discard useful behavior or reduce exploration before the policy has learned a reliable strategy.
+```
+
+- PPO
+```
+PPO addresses this problem by discouraging each update from changing the policy too abruptly. The result is a sequence of measured updates: collect experience, make useful actions more likely without changing the policy too much, and then collect fresh experience with the updated policy.
+
+思路：
+TD residual -> Combine a sequence of TD residuals with GAE(generallized advantage) A^^_t = delta_t + (gamma lambda) delta_t+1 + (gamma lambda)^2 delta_t+2 + ...
+The discount factor controls how strongly future outcomes matter. The GAE parameter controls how much information from later steps enters the estimate. Shorter estimates are usually less noisy but depend more on the imperfect critic. Longer estimates use more observed rewards but can vary more between rollouts.
+
+A positive A^^_t means the sampled action did better than the critic expected. The actor should make the action more likely. A negative A^^_t means it did worse than expected, so the actor should make it less likely. The critic is trained to predict the return target, improving the baseline used to evaluate future actions.
+
+Episode endings matter to this calculation. A true terminal state (i.e., success or failure) has no future reward to estimate, so the return does not bootstrap beyond it. A time-limit truncation may still have future value. The environment wrapper and RL library must preserve that distinction.
+```
+- The clipped PPO Update
+```
+ratio(theta) = new policy概率/old policy概率
+之前有优化 ratio(theta) * A^^_t, 但这会导致一个batch让策略改变太大。然后就出现PPO-Clip，它 adds a guardrail for this:<img width="489" height="59" alt="image" src="https://github.com/user-attachments/assets/1b410150-372e-46ef-b000-28d5bacd0ac0" />
+
+```
+
 ## VLA
 - [1.GR00T-N1](#1GR00T-N1)
 
