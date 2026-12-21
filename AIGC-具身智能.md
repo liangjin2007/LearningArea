@@ -180,11 +180,78 @@ Adaptation or fine-tuning
 <img width="1100" height="370" alt="image" src="https://github.com/user-attachments/assets/c8182501-cd79-4f11-98c5-7d5fb0302749" />
 
 ### IsaacLab Basics
+#### 在windows上安装Isaaclab 3.1.0
+```
+参考https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html
+
+它推荐使用Automatic setup with uv (recommended) 这个部分。
+
+具体安装步骤：
+    以管理员身份打开powershell
+
+    Enable Windows long-path support before cloning. In an elevated PowerShell window, run:
+        New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
+    先装uv: 
+        powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+        这个命令把uv.exe装在了C:\Users\Administrator\.local\bin
+
+    下载源码
+        git clone git@github.com:isaac-sim/IsaacLab.git --branch main
+        cd IsaacLab
+        git checkout tags/v3.1.0
+    
+    :: Newton backend without Isaac Sim
+        uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp
+        这个命令开始安装虚拟环境，具体日志如下：（大概需要5分钟以上）
+            Creating virtual environment at: .venv                                                                                                                                                                                                                                                      Building isaaclab-assets @ file:///D:/IsaacLab/source/isaaclab_assets                                                                                                                                                                                                                       Building isaaclab @ file:///D:/IsaacLab/source/isaaclab                                                                                                                                                                                                                                     Building isaaclab-contrib @ file:///D:/IsaacLab/source/isaaclab_contrib                                                                                                                                                                                                                     Building isaaclab-experimental @ file:///D:/IsaacLab/source/isaaclab_experimental                                                                                                                                                                                                           Building isaaclab-newton @ file:///D:/IsaacLab/source/isaaclab_newton                                                                                                                                                                                                                       Building isaaclab-neural @ file:///D:/IsaacLab/source/isaaclab_neural                                                                                                                                                                                                                       Building isaaclab-isaacsim @ file:///D:/IsaacLab/source/isaaclab_isaacsim                                                                                                                                                                                                                   Building isaaclab-ov @ file:///D:/IsaacLab/source/isaaclab_ov                                                                                                                                                                                                                               Building isaaclab-ppisp @ file:///D:/IsaacLab/source/isaaclab_ppisp                                                                                                                                                                                                                         Building isaaclab-tasks @ file:///D:/IsaacLab/source/isaaclab_tasks                                                                                                                                                                                                                         Building isaaclab-rl @ file:///D:/IsaacLab/source/isaaclab_rl                                                                                                                                                                                                                               Building isaaclab-tasks-experimental @ file:///D:/IsaacLab/source/isaaclab_tasks_experimental                                                                                                                                                                                               Building isaaclab-visualizers @ file:///D:/IsaacLab/source/isaaclab_visualizers 
+```
 
 
 
 
+## IsaacLab-Arena v0.4
+```
+这个在lerobot这个开源代码中有使用，看看这个代码是怎么在isaaclab上设计的。 
+2025 Isaac Lab-Arena: Composable Environment Creation and Policy Evaluation for Robotics
 
+
+Workflow	What Arena provides
+Author	    Build reusable benchmark environments through modular composition, relational placement, agentic authoring, and controlled variations. Register Arena environments with Isaac Lab for learning and data generation.
+Execute	    Evaluate one policy concurrently across thousands of heterogeneous environments on a GPU. Package multiple tasks and policies as experiments that run locally or across nodes through OSMO and a common policy client.
+Analyze	    Collect aggregate and per-episode metrics, trace predicate-based subtask progress, and run sensitivity analysis over controlled conditions to see where and why policies fail.
+
+Author      使用Codex和Claude Code作为coding agent，使用Arena仓库中的skill来通过语言描述构造模拟环境。
+```
+
+- Usage Example
+```python
+from isaaclab_arena.assets.asset_registry import AssetRegistry
+from isaaclab_arena.environments.arena_env_builder import ArenaEnvBuilder, ArenaEnvBuilderCfg
+from isaaclab_arena.environments.isaaclab_arena_environment import IsaacLabArenaEnvironment
+from isaaclab_arena.scene.scene import Scene
+
+asset_registry = AssetRegistry()
+
+# Select building blocks
+background = asset_registry.get_asset_by_name("kitchen")()
+embodiment = asset_registry.get_asset_by_name("franka_ik")()
+cracker_box = asset_registry.get_asset_by_name("cracker_box")()
+tomato_soup_can = asset_registry.get_asset_by_name("tomato_soup_can")()
+
+# Compose the environment
+scene = Scene(assets=[background, cracker_box, tomato_soup_can])
+env_cfg = IsaacLabArenaEnvironment(
+    name="franka_kitchen_example",
+    embodiment=embodiment,
+    scene=scene,
+)
+
+builder_cfg = ArenaEnvBuilderCfg()
+env_builder = ArenaEnvBuilder(env_cfg, builder_cfg)
+env = env_builder.make_registered()
+env.reset()
+Python callers set builder options directly on ArenaEnvBuilderCfg. Runner scripts continue to accept the same options as CLI flags, such as --num_envs 4 --seed 7, and translate them into an ArenaEnvBuilderCfg before building the environment.
+```
 
 
 ## VLA
