@@ -70,11 +70,22 @@ the difference between them is the advantage: A^pi(st, at) = Q^pi(st, at) - V^pi
 poligy-gradient methods:
 actor-critic method(比如PPO)
     学习一个critic V_\pi
-
-
-    
-
+    Temporal-difference(TD) residual
+        delta_t = r_t+1 + gamma V_\pi(s_t+1) - V_\pi(s_t)
+        其中r_t+1 + gamma V_\pi(s_t+1)是boostrapped target
 ```
+- Exploration, Training, and Inference
+```
+exploration(从一个分布中获取action) and exploitation(总选最好的action)
+```
+
+- ![Learning Loop](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/_images/rl-learning-loop.svg)
+
+
+
+
+
+
 
 ## VLA
 - [1.GR00T-N1](#1GR00T-N1)
