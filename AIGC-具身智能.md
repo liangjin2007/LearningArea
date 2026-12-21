@@ -25,6 +25,27 @@ two different physical states produce the same observation? Yes    ????
 state-based policy and camera-based policy
 ```
 ### Forms of Learning
+```
+1.监督学习
+    Imitation Learning: 监督学习的一种， trajectories = { {obs_t, a_t} }
+        Behavior cloning(BC): 有ground truth a_t
+2.无监督学习
+3.强化学习
+sparse reward
+reward progress
+```
+### Reinforcement Learning
+- IsaacLab build upon Gymnasium environment API
+```python
+observations, info = env.reset()
+episode_done = False
+while not episode_done:
+    actions = policy(observations)
+    observations, rewards, terminated, truncated, info = env.step(actions)
+    episode_done = terminated or truncated
+env.close()
+```
+
 
 ## VLA
 - [1.GR00T-N1](#1GR00T-N1)
