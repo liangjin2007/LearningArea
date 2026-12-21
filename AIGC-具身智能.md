@@ -217,8 +217,12 @@ Linux(WSL2)上具体安装步骤
         uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp
 ```
 #### 生成项目
+```
+uv run isaaclab --new
 
-
+三种Run Simulation方式
+    uv run isaaclab zero_agent --task IsaacLabTutorial
+```
 
 
 ## IsaacLab-Arena v0.4
