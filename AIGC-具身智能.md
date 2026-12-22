@@ -406,7 +406,7 @@ uv run isaaclab train
 
 
 ### Train a Robot Arm
-
+Vial Pick-and-Place
 
 
 
