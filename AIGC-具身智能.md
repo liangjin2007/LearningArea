@@ -1,4 +1,10 @@
-## IsaacLab 3
+# 目录
+- [1.IsaacLab3](#1IsaacLab3)
+- [2.Lerobot](#2Lerobot)
+- [3.Linker-Lerobot](#3Linker-Lerobot)
+- [4.VLA](#4VLA)
+
+## 1.IsaacLab3
 - [Gettting Started With Isaac Lab 3](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html)
 ### Robot Learning Foundamentals
 #### State and Observation
@@ -217,7 +223,7 @@ TODO： 网络问题导致isaaclab无法安装到wsl2上，安装完看看有哪
 
 
 
-## IsaacLab-Arena v0.4
+#### IsaacLab-Arena v0.4
 ```
 这个在lerobot这个开源代码中有使用，看看这个代码是怎么在isaaclab上设计的。 
 2025 Isaac Lab-Arena: Composable Environment Creation and Policy Evaluation for Robotics
@@ -261,7 +267,8 @@ env.reset()
 Python callers set builder options directly on ArenaEnvBuilderCfg. Runner scripts continue to accept the same options as CLI flags, such as --num_envs 4 --seed 7, and translate them into an ArenaEnvBuilderCfg before building the environment.
 ```
 
-## Lerobot https://huggingface.co/docs/lerobot/installation?create_venv=conda
+## 2.Lerobot
+- https://huggingface.co/docs/lerobot/installation?create_venv=conda
 ```
 LeRobot aims to provide models, datasets, and tools for real-world robotics in PyTorch. The goal is to lower the barrier to entry so that everyone can contribute to and benefit from shared datasets and pretrained models.
 
@@ -331,7 +338,8 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 
 
 
-## Linker-Lerobot https://github.com/linkerbot-org/linker-lerobot
+## 3.Linker-Lerobot 
+- https://github.com/linkerbot-org/linker-lerobot
 基于Lerobot v0.6.1
 
 - 与lerobot v0.6.1的比较
@@ -402,11 +410,7 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 
 
 
-## VLA
-
-- [1.GR00T-N1](#1GR00T-N1)
-
-
+## 4.VLA
 
 ### 1.GR00T-N1 
 短时程桌面操作、VLM骨干不够强、合成数据仍然难兼顾多样性与物理真实
