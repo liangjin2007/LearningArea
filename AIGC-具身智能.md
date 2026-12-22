@@ -207,12 +207,65 @@ Linux(WSL2)上具体安装步骤
 #### 生成项目
 ```
 uv run isaaclab --new
-TODO： 网络问题导致isaaclab无法安装到wsl2上，安装完看看有哪些参数。
+    会指定生成位置IsaacTest/Test
+
+Create the generated project’s environment with the matching Isaac Lab checkout.
+    cd ../IsaacTest/Test
+    uv sync
 
 三种Run Simulation方式
     Workstation: uv run isaaclab zero_agent --task IsaacLabTutorial-Balance-Cartpole --num_envs 16 --max_steps 300 --visualizer newton
     headless: uv run isaaclab zero_agent --task IsaacLabTutorial-Balance-Cartpole --num_envs 16 --max_steps 300 --visualizer none
     Browser Viewer: uv run isaaclab zero_agent --task IsaacLabTutorial-Balance-Cartpole --num_envs 16 --max_steps 300 --visualizer Viser  
+
+zero_agent
+    uv run isaaclab zero_agent                 \
+      --task IsaacLabTutorial-Balance-Cartpole \
+      --num_envs 16                            \
+      --max_steps 300                          \
+      --visualizer newton
+
+Tour the soruce code
+    isaac_lab_tutorial
+    ├── pyproject.toml
+    └── src
+        └── isaac_lab_tutorial
+            ├── assets
+            │   ├── __init__.py
+            │   └── data
+            └── tasks
+                ├── __init__.py
+                └── balance
+                    ├── config
+                    │   └── cartpole
+                    │       ├── __init__.py
+                    │       ├── agents
+                    │       │   └── rsl_rl_ppo_cfg.py
+                    │       └── env_cfg.py
+                    └── mdp
+                        ├── __init__.py
+                        └── rewards.py
+
+    config
+        <task>
+            agents
+                rsl_rl_ppo_cfg.py: 定义一个loss函数
+            env_cfg.py: 定义绝大多数概念：     
+    mdp
+        rewards.py
+
+    ManagerBasedRLEnv, the Isaac Lab environment implementation.
+    BalanceEnvCfg, the task configuration.
+    PPORunnerCfg, the default RSL-RL agent configuration.
+
+    BalancePhysicsCfg defines Newton MJWarp as the default physics backend.
+    BalanceSceneCfg creates the ground plane, light, and cartpole articulation.
+    ActionsCfg connects actions to the cart’s slider_to_cart joint.
+    ObservationsCfg defines policy inputs from joint positions and velocities.
+    EventCfg randomizes the cart and pole positions and velocities at reset.
+    RewardsCfg defines reward-shaping components for the cartpole.
+    TerminationsCfg ends an episode after a time limit or bounds violation.
+    BalanceEnvCfg assembles everything into an environment.
 ```
 
 - 项目结构和各个文件是干嘛的
@@ -288,6 +341,25 @@ Record - each demonstration is saved as a dataset: synchronized camera video plu
 Train - a policy (the neural network that will control the robot) learns to imitate your demonstrations.
 Deploy - run the trained policy on the robot and watch it complete the task on its own.
 ```
+#### 安装
+https://huggingface.co/docs/lerobot/installation
+```
+Step 1 ( conda only): Install miniforge
+    wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+    bash Miniforge3-$(uname)-$(uname -m).sh
+Step 2: Environment Setup
+    conda create -y -n lerobot python=3.12
+    conda activate lerobot
+    conda install evdev -c conda-forge
+    conda install ffmpeg -c conda-forge
+Step 3: Install LeRobot 
+    pip install -e ".[core_scripts]"  # For robot workflows (recording, replaying, calibrate)
+    ip install -e ".[training]"      # For training policies
+    pip install -e ".[all]"           # Everything (all policies, envs, hardware, dev tools)
+```
+
+
+
 #### LeRobotDataset v3.0 https://huggingface.co/docs/lerobot/lerobot-dataset-v3
 ```
 LeRobotDataset v3.0 is a standardized format for robot learning data. It provides unified access to multi-modal time-series data, sensorimotor signals and multi‑camera video, as well as rich metadata for indexing, search, and visualization on the Hugging Face Hub.
