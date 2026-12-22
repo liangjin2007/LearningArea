@@ -272,8 +272,77 @@ Tour the soruce code
   - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/02-isaac-lab-projects.html#tour-the-generated-project
 
 #### Development WOrkflow
-#### 
+#### IsaacLab CLI
+```
+uv run [uv options] isaaclab <command> [command options] [configuration selectors]
+zero_agent, random_agent, benchmark, train, play
+The command changes as you move through a task’s lifecycle:
+    Start with the zero_agent to check that the task runs without errors.
+    Next run random_agent to see how random actions affect the simulation.
+    Then use benchmark runtime to measure simulation speed.
+    When you’re ready to train a policy, use train.
+    Finally, run play to see a saved policy in action.
 
+uv run isaaclab --help
+uv run isaaclab <command> --help
+uv run python scripts/list_envs.py --show_presets
+
+Run a Short Simulation Check
+uv run isaaclab random_agent               \
+  --task IsaacLabTutorial-Balance-Cartpole \
+  --num_envs 16                            \
+  --max_steps 300                          \
+  --visualizer newton
+```
+#### Manager-based Workflows
+<img width="1100" height="503" alt="image" src="https://github.com/user-attachments/assets/8cecfd62-aee3-49d6-b213-76570d9c059b" />
+<img width="1100" height="503" alt="image" src="https://github.com/user-attachments/assets/87de9daa-5b2a-4f5a-8e5c-2fef076eb139" />
+
+- From Configuration to Runtime: 配置一个Cfg可以找到Runtime环境中的某个子对象，比如关节什么的
+```
+Find BalanceEnvCfg, the class that inherits from ManagerBasedRLEnvCfg. Its fields assemble the scene, actions, observations, events, rewards, and terminations. Its simulation settings also select BalancePhysicsCfg and set the physics time step and the control decimation (how many physics steps happen for each control step).
+
+Think of these classes as a recipe. When Isaac Lab constructs a ManagerBasedRLEnv object, it follows the recipe: it builds the scene, then creates one manager for each job the task needs.
+
+The scene = BalanceSceneCfg(...) field creates an InteractiveScene, which holds the cartpole and its surroundings. Managers look up named assets in this scene. For example, a term can use the SceneEntityCfg to pick out the cart joint from the robot asset. The configuration below selects the joint that connects the slider to the cart:
+
+SceneEntityCfg("robot", joint_names=["slider_to_cart"])
+```
+
+- **Terms Are the Smallest Pieces**
+```
+每个Manager是从terms构造出来的。
+A term is one small, named piece of the task： a single function (or callable class) plus the parameters it needs
+
+Actions: Action Manager
+Observations: ObservationsCfg
+Events: EventCfg contain reset terms, env_cfg.py中可以去看那些cfg类里有些的注释就是描述成xxx term
+Rewards: RewardsCfg combines reward terms. 比如：
+    # (1) Constant running reward                                                                                                                                                                                                                                                               alive = RewTerm(func=mdp.is_alive, weight=1.0) , alive是一个RewTerm
+Terminations： time_out = DoneTerm(func=mdp.time_out, time_out=True)
+```
+
+- How Managers Handle Terms
+```
+Managers handle their terms through three stages:
+Prepare
+Execute
+Reset
+```
+- Base and RL Environments
+```
+ManagerBasedEnv
+ManagerBasedRLEnv
+command Manager
+curriculum manager
+```
+<img width="1100" height="1144" alt="image" src="https://github.com/user-attachments/assets/7f85a664-8cb7-4225-a2af-4f67edf4f488" />
+
+- Follow One Control Step
+
+<img width="1100" height="1328" alt="image" src="https://github.com/user-attachments/assets/f9c7301f-f590-44c3-8379-3561f27e988d" />
+
+- Default Configuration and Overrides
 
 
 #### IsaacLab-Arena v0.4
@@ -362,6 +431,7 @@ Step 4: Extras
     pip install -e ".[dataset]"
     pip install -e ".[hardware]"
     pip install -e ".[viz]"
+    pip install -e ".[dataset_viz]"
 ```
 
 
