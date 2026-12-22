@@ -30,7 +30,7 @@ st+1 ~ p(. | st, ut)
 two different physical states produce the same observation? Yes    ????
 state-based policy and camera-based policy
 ```
-### Forms of Learning
+#### Forms of Learning
 ```
 1.监督学习
     Imitation Learning: 监督学习的一种， trajectories = { {obs_t, a_t} }
@@ -185,7 +185,16 @@ Adaptation or fine-tuning
 
 <img width="1100" height="370" alt="image" src="https://github.com/user-attachments/assets/c8182501-cd79-4f11-98c5-7d5fb0302749" />
 
+
+
+
+
+
+
+
 ### IsaacLab Basics
+
+
 #### 在windows上安装Isaaclab 3.1.0
 ```
 参考https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html
@@ -272,6 +281,7 @@ Tour the soruce code
   - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/02-isaac-lab-projects.html#tour-the-generated-project
 
 #### Development WOrkflow
+
 #### IsaacLab CLI
 ```
 uv run [uv options] isaaclab <command> [command options] [configuration selectors]
@@ -294,6 +304,8 @@ uv run isaaclab random_agent               \
   --max_steps 300                          \
   --visualizer newton
 ```
+
+
 #### Manager-based Workflows
 <img width="1100" height="503" alt="image" src="https://github.com/user-attachments/assets/8cecfd62-aee3-49d6-b213-76570d9c059b" />
 <img width="1100" height="503" alt="image" src="https://github.com/user-attachments/assets/87de9daa-5b2a-4f5a-8e5c-2fef076eb139" />
@@ -343,6 +355,59 @@ curriculum manager
 <img width="1100" height="1328" alt="image" src="https://github.com/user-attachments/assets/f9c7301f-f590-44c3-8379-3561f27e988d" />
 
 - Default Configuration and Overrides
+
+
+#### Cartpole Example
+- Verify Task Registration
+```
+confirm that the task is registered and discoverable by Isaac Lab
+uv run python scripts/list_envs.py --show_presets
+
+run the generated registration test
+    uv run pytest tests/test_registration.py
+```
+- Testing With the Zero Agent
+```
+uv run isaaclab zero_agent                 \
+  --task IsaacLabTutorial-Balance-Cartpole \
+  --num_envs 16                            \
+  --max_steps 300                          \
+  --visualizer newton
+```
+- ...
+- Recording a Video
+```
+uv run --with 'moviepy<2'                                \
+  isaaclab zero_agent                                    \
+  --task IsaacLabTutorial-Balance-Cartpole               \
+  --num_envs 16                                          \
+  --max_steps 900                                        \
+  --visualizer newton                                    \
+  --video --video_length 900                             \
+  env.seed=123                                           \
+  env.sim.default_visualizer_cfg.eye='[14.0,-18.0,13.0]' \
+  env.sim.default_visualizer_cfg.lookat='[0.0,0.0,0.8]'  \
+  env.sim.default_visualizer_cfg.focal_length=24.0
+
+```
+
+#### CartPole Training
+```
+uv run isaaclab train
+--rl_library rsl_rl selects RSL-RL to perform PPO updates.
+--task selects the registered cartpole environment.
+--num_envs 64 and --max_iterations 50 set the short run’s size/duration.
+--seed 42 sets the random seed.
+--run_name cartpole_short labels the saved run.
+--visualizer none trains without drawing a live viewer.
+```
+
+
+
+
+### Train a Robot Arm
+
+
 
 
 #### IsaacLab-Arena v0.4
@@ -442,11 +507,30 @@ LeRobotDataset v3.0 is a standardized format for robot learning data. It provide
 
 可在huggingface网页上可视化，比如：https://huggingface.co/spaces/lerobot/visualize_dataset?path=/lerobot/svla_so101_pickplace/episode_0
 ```
+
 - Lerobot数据集标签页 https://huggingface.co/datasets?other=LeRobot
 ```
 看了一下目前上面有90734个数据集
 ```
+
 - Lerobot数据集可视化页 数据集可视化 Space（粘贴 repo id 即可看 episode 内容）： https://huggingface.co/spaces/lerobot/visualize_dataset
+
+- 不下载，只读元数据（不下载全部 episode）
+```
+from lerobot.datasets.lerobot_dataset import LeRobotDatasetMetadata
+
+meta = LeRobotDatasetMetadata("lerobot/pusht")
+print(meta.repo_id, meta.total_episodes, meta.total_frames)
+print(meta.features)
+
+repo_id 的格式就是 HF Hub 的 <namespace>/<dataset-name>，例如：
+    lerobot/pusht
+```
+
+- 加载成功后数据通常在：~/.cache/huggingface/lerobot/hub/datasets--lerobot--pusht/
+```
+或由环境变量 HF_LEROBOT_HOME 指定的目录下。WSL 里没设这个变量时就是上面的默认路径。
+```
 
 
 #### 验证代码：数据集、环境、特征
@@ -467,8 +551,11 @@ Download complete: ████████████████████�
 Reconstruction complete: 100%|
 ```
 
-- 
+#### 仿真环境创建、reset、step
+```
+python -c "from lerobot.envs.configs import PushtEnv; from lerobot.envs.factory import make_env; d = make_env(PushtEnv()); env = d['pusht'][0]; obs, info = env.reset(); print('env OK:', type(env).__name__, list(obs.keys()), 'action_space:', env.single_action_space); obs, reward, term, trunc, info = env.step(env.action_space.sample()); print('step OK, reward=', reward, 'info keys=', list(info.keys()))"
 
+```
 
 
 
