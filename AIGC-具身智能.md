@@ -272,7 +272,7 @@ Tour the soruce code
   - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/isaac-lab-basics/02-isaac-lab-projects.html#tour-the-generated-project
 
 #### Development WOrkflow
-
+#### 
 
 
 
@@ -356,6 +356,12 @@ Step 3: Install LeRobot
     pip install -e ".[core_scripts]"  # For robot workflows (recording, replaying, calibrate)
     ip install -e ".[training]"      # For training policies
     pip install -e ".[all]"           # Everything (all policies, envs, hardware, dev tools)
+
+Step 4: Extras
+    pip install -e ".[evaluation]"
+    pip install -e ".[dataset]"
+    pip install -e ".[hardware]"
+    pip install -e ".[viz]"
 ```
 
 
