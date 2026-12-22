@@ -442,9 +442,32 @@ LeRobotDataset v3.0 is a standardized format for robot learning data. It provide
 
 可在huggingface网页上可视化，比如：https://huggingface.co/spaces/lerobot/visualize_dataset?path=/lerobot/svla_so101_pickplace/episode_0
 ```
+- Lerobot数据集标签页 https://huggingface.co/datasets?other=LeRobot
+```
+看了一下目前上面有90734个数据集
+```
+- Lerobot数据集可视化页 数据集可视化 Space（粘贴 repo id 即可看 episode 内容）： https://huggingface.co/spaces/lerobot/visualize_dataset
 
 
+#### 验证代码：数据集、环境、特征
+- 仓库导入 + 数据集加载（首次会下载 lerobot/pusht）
+```python
+python -c "from lerobot.datasets.lerobot_dataset import LeRobotDataset; ds = LeRobotDataset('lerobot/pusht'); print('episodes:', ds.num_episodes, 'frames:', ds.num_frames); print('features:', list(ds.features)); s = ds[0]; print({k: tuple(v.shape) if hasattr(v, 'shape') else v for k, v in s.items()})"
 
+Downloading bytes:                                                                                                                                                                                                                                                 |  0.00B            Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.                                                                                                                  |  0.00B /  0.00B
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.                                                                                    | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:04<00:00,  1.03s/it]
+Download complete: ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 62.0kB, 36.9kB/s
+Reconstruction complete: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████|  115kB /  115kB, 43.3kB/s
+Fetching 8 files: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:10<00:00,  1.33s/it]
+Download complete: ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 6.15MB,  518kB/s  episodes: 206 frames: 2565000%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 7.57MB / 7.57MB,  994kB/s
+features: ['observation.image', 'observation.state', 'action', 'episode_index', 'frame_index', 'timestamp', 'next.reward', 'next.done', 'next.success', 'index', 'task_index']
+{'observation.image': (3, 96, 96), 'observation.state': (2,), 'action': (2,), 'episode_index': (), 'frame_index': (), 'timestamp': (), 'next.reward': (), 'next.done': (), 'next.success': (), 'index': (), 'task_index': (), 'task': 'Push the T-shaped block onto the T-shaped target.'}
+Download complete: ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 6.15MB,  518kB/s
+Reconstruction complete: 100%|
+```
+
+- 
 
 
 
