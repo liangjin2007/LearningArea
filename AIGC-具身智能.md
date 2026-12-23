@@ -2,7 +2,10 @@
 - [1.IsaacLab3](#1IsaacLab3)
 - [2.Lerobot](#2Lerobot)
 - [3.Linker-Lerobot](#3Linker-Lerobot)
-- [4.VLA](#4VLA)
+- [4.TacMind](#4TacMind)
+- [5.VLA](#5VLA)
+
+
 
 ## 1.IsaacLab3
 - [Gettting Started With Isaac Lab 3](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html)
@@ -538,6 +541,7 @@ repo_id 的格式就是 HF Hub 的 <namespace>/<dataset-name>，例如：
 ```python
 python -c "from lerobot.datasets.lerobot_dataset import LeRobotDataset; ds = LeRobotDataset('lerobot/pusht'); print('episodes:', ds.num_episodes, 'frames:', ds.num_frames); print('features:', list(ds.features)); s = ds[0]; print({k: tuple(v.shape) if hasattr(v, 'shape') else v for k, v in s.items()})"
 
+
 Downloading bytes:                                                                                                                                                                                                                                                 |  0.00B            Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.                                                                                                                  |  0.00B /  0.00B
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.                                                                                    | 0/4 [00:00<?, ?it/s]
 Fetching 4 files: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:04<00:00,  1.03s/it]
@@ -551,13 +555,197 @@ Download complete: ████████████████████�
 Reconstruction complete: 100%|
 ```
 
-#### 仿真环境创建、reset、step
+- 仿真环境创建、reset、step
 ```
 python -c "from lerobot.envs.configs import PushtEnv; from lerobot.envs.factory import make_env; d = make_env(PushtEnv()); env = d['pusht'][0]; obs, info = env.reset(); print('env OK:', type(env).__name__, list(obs.keys()), 'action_space:', env.single_action_space); obs, reward, term, trunc, info = env.step(env.action_space.sample()); print('step OK, reward=', reward, 'info keys=', list(info.keys()))"
 
+
+gym id 'gym_pusht/PushT-v0' not found, attempting to import 'gym_pusht'...
+/home/liangjin/anaconda3/envs/lerobot/lib/python3.12/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+env OK: SyncVectorEnv ['agent_pos', 'pixels'] action_space: Box(0.0, 512.0, (2,), float32)
+step OK, reward= [0.06919466] info keys= ['pos_agent', '_pos_agent', 'vel_agent', '_vel_agent', 'block_pose', '_block_pose', 'goal_pose', '_goal_pose', 'n_contacts', '_n_contacts', 'is_success', '_is_success', 'coverage', '_coverage']
+```
+
+- 可选本地可视化
+```
+lerobot-dataset-viz --repo-id lerobot/pusht --episode-index 0
+```
+
+#### 验证仿真评测（预训练策略）
+```
+lerobot-eval \
+  --policy.path=lerobot/diffusion_pusht \
+  --env.type=pusht \
+  --eval.batch_size=1 \
+  --eval.n_episodes=2 \
+  --policy.use_amp=false \
+  --policy.device=cuda
+
+1. 解析配置
+2. 设置运行环境
+3. 创建 PushT 仿真环境
+4. 加载策略和处理管线
+5. 进入评测主循环
+    因此会跑 2 次 rollout：
+    第 1 次：seed = 1000
+    第 2 次：seed = 1001
+6. 单个 episode 的 rollout 细节
+7. 画面渲染与视频保存
+8. 计算指标
+9. 收尾
+
+最终产物
+outputs/eval/YYYY-MM-DD/HH-MM-SS_pusht_diffusion/
+├── eval_info.json
+└── videos/
+    ├── eval_episode_0.mp4
+    └── eval_episode_1.mp4
+
+一句话总结：下载模型 → 建 PushT 仿真环境 → 加载模型和归一化管线 → 用 seed 1000/1001 各跑一个最多 300 步的回合 → 每步预处理观测、选动作、执行动作、记录 reward/success → 渲染视频 → 汇总成功率并写 eval_info.json。整个过程中不会重新训练模型，也不会下载 PushT 数据集（评测只依赖模型仓库自带的配置和统计量）。
+
+/home/liangjin/anaconda3/envs/lerobot/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.5.4. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-12-23 09:31:20 ls/_http.py:993 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1.63k/1.63k [00:00<00:00, 4.98MB/s]
+WARNING 2026-12-23 09:31:21 figs/eval.py:69 No job name provided, using 'pusht_diffusion' as job name.
+INFO 2026-12-23 09:31:21 bot_eval.py:741 {'env': {'disable_env_checker': True,
+         'episode_length': 300,
+         'features': {'action': {'shape': (2,),
+                                 'type': <FeatureType.ACTION: 'ACTION'>},
+                      'agent_pos': {'shape': (2,),
+                                    'type': <FeatureType.STATE: 'STATE'>},
+                      'pixels': {'shape': (384, 384, 3),
+                                 'type': <FeatureType.VISUAL: 'VISUAL'>}},
+         'features_map': {'action': 'action',
+                          'agent_pos': 'observation.state',
+                          'environment_state': 'observation.environment_state',
+                          'pixels': 'observation.image'},
+         'fps': 10,
+         'max_parallel_tasks': 1,
+         'obs_type': 'pixels_agent_pos',
+         'observation_height': 384,
+         'observation_width': 384,
+         'render_mode': 'rgb_array',
+         'task': 'PushT-v0',
+         'visualization_height': 384,
+         'visualization_width': 384},
+ 'eval': {'batch_size': 1,
+          'n_episodes': 2,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'job_name': 'pusht_diffusion',
+ 'output_dir': PosixPath('outputs/eval/2026-12-23/09-31-21_pusht_diffusion'),
+ 'policy': {'beta_end': 0.02,
+            'beta_schedule': 'squaredcos_cap_v2',
+            'beta_start': 0.0001,
+            'clip_sample': True,
+            'clip_sample_range': 1.0,
+            'compile_mode': 'reduce-overhead',
+            'compile_model': False,
+            'crop_is_random': True,
+            'crop_ratio': 1.0,
+            'crop_shape': (84, 84),
+            'device': 'cuda',
+            'diffusion_step_embed_dim': 128,
+            'do_mask_loss_for_padding': False,
+            'down_dims': (512, 1024, 2048),
+            'drop_n_last_frames': 7,
+            'gradient_checkpointing': False,
+            'horizon': 16,
+            'input_features': {'observation.image': {'shape': (3, 96, 96),
+                                                     'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': (2,),
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'kernel_size': 5,
+            'license': None,
+            'n_action_steps': 8,
+            'n_groups': 8,
+            'n_obs_steps': 2,
+            'noise_scheduler_type': 'DDPM',
+            'normalization_mapping': {'ACTION': <NormalizationMode.MIN_MAX: 'MIN_MAX'>,
+                                      'STATE': <NormalizationMode.MIN_MAX: 'MIN_MAX'>,
+                                      'VISUAL': <NormalizationMode.MEAN_STD: 'MEAN_STD'>},
+            'num_inference_steps': None,
+            'num_train_timesteps': 100,
+            'optimizer_betas': (0.95, 0.999),
+            'optimizer_eps': 1e-08,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-06,
+            'output_features': {'action': {'shape': (2,),
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'prediction_type': 'epsilon',
+            'pretrained_backbone_weights': None,
+            'pretrained_path': PosixPath('lerobot/diffusion_pusht'),
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': True,
+            'repo_id': None,
+            'resize_shape': None,
+            'scheduler_name': 'cosine',
+            'scheduler_warmup_steps': 500,
+            'spatial_softmax_num_keypoints': 32,
+            'tags': None,
+            'use_amp': False,
+            'use_film_scale_modulation': True,
+            'use_group_norm': True,
+            'use_peft': False,
+            'use_separate_rgb_encoder_per_camera': False,
+            'vision_backbone': 'resnet18'},
+ 'rename_map': {},
+ 'seed': 1000,
+ 'trust_remote_code': False}
+INFO 2026-12-23 09:31:21 bot_eval.py:750 Output dir: outputs/eval/2026-12-23/09-31-21_pusht_diffusion
+INFO 2026-12-23 09:31:21 bot_eval.py:752 Making environment (batch_size=1, async=True).
+gym id 'gym_pusht/PushT-v0' not found, attempting to import 'gym_pusht'...
+/home/liangjin/anaconda3/envs/lerobot/lib/python3.12/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+INFO 2026-12-23 09:31:21 bot_eval.py:760 Making policy.
+model.safetensors: downloading bytes: █████████▏                                                                                                                                                                                                                   | 43.7MB, 1.18MB/s
+model.safetensors: reconstructing file:   0%|                                                                                                                                                                                                             |  0.00B / 1.05GB
+
 ```
 
 
+#### 训练烟测（SmokTest）（200 步） 
+```
+lerobot-train \
+  --dataset.repo_id=lerobot/pusht \
+  --policy.type=act \
+  --policy.device=cuda \
+  --output_dir=outputs/train/act_pusht_smoke \
+  --job_name=act_pusht_smoke \
+  --batch_size=8 \
+  --num_workers=0 \
+  --steps=200 \
+  --save_freq=200 \
+  --log_freq=20 \
+  --env_eval_freq=0 \
+  --wandb.enable=false
+
+1. 解析并校验配置
+2. 初始化 Accelerator、日志、随机种子
+3. 创建数据集
+4. 创建 ACT 策略
+5. 创建预/后处理管线
+6. 创建优化器和 scheduler
+7. 构建 DataLoader
+8. 训练主循环（200 步）
+9. 保存 checkpoint（step 200）
+10. 结束
+    push_to_hub
+最终产物
+outputs/train/act_pusht_smoke/
+└── checkpoints/
+    ├── 000200/
+    │   ├── pretrained_model/
+    │   └── training_state/
+    └── last -> 000200
+一句话总结：下载 lerobot/pusht 数据集和 ResNet18 初始权重 → 从零构建 ACT + 基于数据集统计量的归一化管线 → 用 AdamW 跑 200 个 batch=8 的训练步（每 20 步打日志，不做任何评测）→ 在第 200 步保存完整 checkpoint 到本地目录。接着就可以用 lerobot-eval --policy.path=outputs/train/act_pusht_smoke/checkpoints/000200/pretrained_model --env.type=pusht ... 验证这份 checkpoint。
+```
 
 
 
@@ -658,6 +846,7 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 <img width="2700" height="2340" alt="code-structure" src="https://github.com/user-attachments/assets/4670b411-90f8-49e6-9986-e6f137bcb879" />
 
 
+## 4.TacMind
 
 
 
@@ -667,8 +856,7 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 
 
 
-
-## 4.VLA
+## 5.VLA
 
 ### 1.GR00T-N1 
 短时程桌面操作、VLM骨干不够强、合成数据仍然难兼顾多样性与物理真实
