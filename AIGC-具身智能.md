@@ -747,11 +747,82 @@ outputs/train/act_pusht_smoke/
 一句话总结：下载 lerobot/pusht 数据集和 ResNet18 初始权重 → 从零构建 ACT + 基于数据集统计量的归一化管线 → 用 AdamW 跑 200 个 batch=8 的训练步（每 20 步打日志，不做任何评测）→ 在第 200 步保存完整 checkpoint 到本地目录。接着就可以用 lerobot-eval --policy.path=outputs/train/act_pusht_smoke/checkpoints/000200/pretrained_model --env.type=pusht ... 验证这份 checkpoint。
 ```
 
+#### 评测刚训练出的 checkpoint
+```
+lerobot-eval \
+  --policy.path=outputs/train/act_pusht_smoke/checkpoints/000200/pretrained_model \
+  --env.type=pusht \
+  --eval.n_episodes=2 \
+  --eval.batch_size=1 \
+  --policy.use_amp=false \
+  --policy.device=cuda
+```
+
+#### 正式训练
+```
+lerobot-train \
+  --dataset.repo_id=lerobot/pusht \
+  --policy.type=diffusion \
+  --policy.device=cuda \
+  --env.type=pusht \
+  --output_dir=outputs/train/diffusion_pusht \
+  --job_name=diffusion_pusht \
+  --batch_size=8 \
+  --steps=20000 \
+  --save_freq=5000 \
+  --log_freq=200 \
+  --env_eval_freq=5000 \
+  --eval.n_episodes=5 \
+  --eval.batch_size=1 \
+  --wandb.enable=false
+```
+
+#### 可选：MetaWorld / SmolVLA
+```
+# 先装 SmolVLA 依赖
+pip install -e ".[smolvla]"
+
+lerobot-train \
+  --policy.path=lerobot/smolvla_base \
+  --policy.repo_id=你的HF用户名/metaworld_smolvla \
+  --policy.input_features=null \
+  --policy.output_features=null \
+  --dataset.repo_id=lerobot/metaworld_mt50 \
+  --env.type=metaworld \
+  --env.task=assembly-v3 \
+  --policy.device=cuda \
+  --output_dir=outputs/train/smolvla_metaworld \
+  --job_name=smolvla_metaworld \
+  --batch_size=4 \
+  --steps=100000 \
+  --env_eval_freq=1000 \
+  --eval.n_episodes=1 \
+  --eval.batch_size=1 \
+  --wandb.enable=false
+
+如果你不想上传到 Hugging Face，把 --policy.repo_id=... 换成：
+lerobot-train \
+  --policy.path=lerobot/smolvla_base \
+  --policy.push_to_hub=false \
+  --policy.input_features=null \
+  --policy.output_features=null \
+  --dataset.repo_id=lerobot/metaworld_mt50 \
+  --env.type=metaworld \
+  --env.task=assembly-v3 \
+  --policy.device=cuda \
+  --output_dir=outputs/train/smolvla_metaworld \
+  --job_name=smolvla_metaworld \
+  --batch_size=4 \
+  --steps=100000 \
+  --env_eval_freq=1000 \
+  --eval.n_episodes=1 \
+  --eval.batch_size=1 \
+  --wandb.enable=false
+这个命令成功开始训练。
 
 
 
-
-
+```
 
 
 LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封装（`gymnasium>=1.1.1` 是核心依赖）。具体 benchmark 接入的是各自第三方框架：
