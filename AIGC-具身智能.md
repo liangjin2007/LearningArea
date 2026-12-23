@@ -2,7 +2,7 @@
 - [1.IsaacLab3](#1IsaacLab3)
 - [2.Lerobot](#2Lerobot)
 - [3.Linker-Lerobot](#3Linker-Lerobot)
-- [4.TacMind](#4TacMind)
+- [4.框架学习设计](#4框架学习设计)
 - [5.VLA](#5VLA)
 
 
@@ -831,33 +831,9 @@ lerobot-train \
 ```
 
 
-LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封装（`gymnasium>=1.1.1` 是核心依赖）。具体 benchmark 接入的是各自第三方框架：
-
-| Benchmark | 配置类 | 底层仿真框架 |
-|---|---|---|
-| LIBERO / LIBERO-plus | `LiberoEnv` | MuJoCo（robosuite 的 `OffScreenRenderEnv`） |
-| Meta-World | `MetaworldEnv` | MuJoCo（`metaworld==3.0.0`） |
-| RoboCasa | `RobocasaEnv` | MuJoCo + robosuite |
-| VLABench | `VLABenchEnv` | MuJoCo / dm_control |
-| RoboTwin 2.0 | `RoboTwinEnvConfig` | SAPIEN（非 MuJoCo） |
-| RoboMME | `RoboMMEEnv` | ManiSkill / SAPIEN |
-| PushT | `PushtEnv`（`gym-pusht`） | pymunk（2D） |
-| ALOHA | `AlohaEnv`（`gym-aloha`） | MuJoCo |
-| IsaacLab Arena | `IsaaclabArenaEnv` | Isaac Sim / IsaacLab（通过 EnvHub 外部仓库 `nvidia/isaaclab-arena-envs` 加载） |
-
-主仓内主流是 **MuJoCo**，其次是 SAPIEN，IsaacLab/Isaac Sim 目前只是 EnvHub 这一外部评测集成。当前 `main` 没有自研的 `lerobot.sim` 包（`src/lerobot` 下只有 `envs/`）。
 
 
-- Q: Env/环境的概念其实是包含模拟器的，是吧？
-对。在 LeRobot 里，相关概念是分层的：
 
-- **Simulator（物理/渲染引擎）**：MuJoCo、SAPIEN、Isaac Sim、pymunk 等，负责动力学和渲染。
-- **gym.Env（环境实例）**：对模拟器加一层 Gymnasium 接口（`reset()`/`step()`、`observation_space`/`action_space`、`info["is_success"]`）。这是"环境"最直接的实现，LeRobot 的 `envs/*.py` 就是这些 wrapper。默认情况下模拟器就在这个 env 内部。
-- **EnvConfig（环境配置/工厂）**：`src/lerobot/envs/configs.py` 里注册的 `EnvConfig` 子类，只声明任务、特征、action/state 维度等，并通过 `create_envs()` 或 `hub_path` 创建 `gym.vector.VectorEnv`。
-- **EnvHub / HubEnvConfig**：一种特殊 EnvConfig，环境代码不放在本仓，而是从 HF Hub 下载（如 `nvidia/isaaclab-arena-envs`）再加载，相当于把 env（和其背后的模拟器绑定的代码）外置。
-- **EnvProcessor**：把 env 输出的观测转成 LeRobot 的 policy 特征格式，不涉及模拟本身。
-
-所以"环境"通常指 gym.Env（包含或调用模拟器），而 `EnvConfig` 是它的配置与创建入口；最底层模拟器可以是独立的、甚至跨进程/需要特定 GPU 环境（如 Isaac Sim）。
 
 </details>
 
@@ -927,8 +903,7 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 <img width="2700" height="2340" alt="code-structure" src="https://github.com/user-attachments/assets/4670b411-90f8-49e6-9986-e6f137bcb879" />
 
 
-## 4.TacMind
-
+## 4.框架学习设计
 
 
 
@@ -939,7 +914,8 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 
 ## 5.VLA
 
-### 1.GR00T-N1 
+<details>
+<summary> 1.GR00T-N1 </summary>
 短时程桌面操作、VLM骨干不够强、合成数据仍然难兼顾多样性与物理真实
 ```
 输入：机器人状态 qt + 图像观测 + 语言指令  →  输出：电机动作序列
@@ -1004,3 +980,5 @@ System 1：DiT 与动作流匹配
 8.为啥关键结果那一页仿真部分和真机GR-1部分对比的维度不同？另外为啥仿真下的平均成功率明显低于真机平均成功率。
 9.与BC Transformer和Diffusion Policy对比时是怎么对比的？
 ```
+</details>
+
