@@ -842,6 +842,9 @@ lerobot-train \
 
 
 ## 3.Linker-Lerobot 
+
+<details> 
+<summary>linker-lerobot与lerobotv0.6.1对比</summary>summary>
 - https://github.com/linkerbot-org/linker-lerobot
 基于Lerobot v0.6.1
 
@@ -901,7 +904,7 @@ lerobot-train \
 
 - 代码结构图
 <img width="2700" height="2340" alt="code-structure" src="https://github.com/user-attachments/assets/4670b411-90f8-49e6-9986-e6f137bcb879" />
-
+</details>
 
 ## 4.框架学习设计
 
