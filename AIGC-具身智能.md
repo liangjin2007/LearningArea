@@ -9,6 +9,10 @@
 
 ## 1.IsaacLab3
 - [Gettting Started With Isaac Lab 3](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html)
+
+
+<details>
+<summary>Gettting Started With IsaacLab</summary>    
 ### Robot Learning Foundamentals
 #### State and Observation
 ```
@@ -188,15 +192,7 @@ Adaptation or fine-tuning
 
 <img width="1100" height="370" alt="image" src="https://github.com/user-attachments/assets/c8182501-cd79-4f11-98c5-7d5fb0302749" />
 
-
-
-
-
-
-
-
 ### IsaacLab Basics
-
 
 #### 在windows上安装Isaaclab 3.1.0
 ```
@@ -404,7 +400,7 @@ uv run isaaclab train
 --run_name cartpole_short labels the saved run.
 --visualizer none trains without drawing a live viewer.
 ```
-
+</details>
 
 
 
