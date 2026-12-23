@@ -400,20 +400,6 @@ uv run isaaclab train
 --run_name cartpole_short labels the saved run.
 --visualizer none trains without drawing a live viewer.
 ```
-</details>
-
-
-
-### Train a Robot Arm
-https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/index.html
-```
-IsaacLab 3.1.0
-SO101 Vial Pick-and-Place
-https://github.com/isaac-sim/IsaacLabTutorial
-branch learning-path
-需要一步步把一些代码加上去
-```
-
 
 #### IsaacLab-Arena v0.4
 ```
@@ -459,6 +445,21 @@ env.reset()
 Python callers set builder options directly on ArenaEnvBuilderCfg. Runner scripts continue to accept the same options as CLI flags, such as --num_envs 4 --seed 7, and translate them into an ArenaEnvBuilderCfg before building the environment.
 ```
 
+</details>
+
+
+
+### Train a Robot Arm
+https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/index.html
+```
+IsaacLab 3.1.0
+SO101 Vial Pick-and-Place
+https://github.com/isaac-sim/IsaacLabTutorial
+branch learning-path
+需要一步步把一些代码加上去
+```
+
+
 ## 2.Lerobot
 - https://huggingface.co/docs/lerobot/installation?create_venv=conda
 ```
@@ -470,6 +471,12 @@ LeRobot aims to provide models, datasets, and tools for real-world robotics in P
 🤗 Comprehensive support for the open-source ecosystem to democratize physical AI.
 ```
 
+Teleoperate → Record → Train → Deploy
+
+
+
+<details>
+<summary>Lerobot Get Started</summary>    
 ### 文档 https://huggingface.co/docs/lerobot/main/en/index
 #### Get Started
 ```
@@ -821,9 +828,6 @@ lerobot-train \
   --eval.batch_size=1 \
   --wandb.enable=false
 这个命令成功开始训练。
-
-
-
 ```
 
 
@@ -854,6 +858,10 @@ LeRobot 本身**不自带物理仿真引擎**：它的通用层是 Gymnasium 封
 - **EnvProcessor**：把 env 输出的观测转成 LeRobot 的 policy 特征格式，不涉及模拟本身。
 
 所以"环境"通常指 gym.Env（包含或调用模拟器），而 `EnvConfig` 是它的配置与创建入口；最底层模拟器可以是独立的、甚至跨进程/需要特定 GPU 环境（如 Isaac Sim）。
+
+</details>
+
+
 
 
 
