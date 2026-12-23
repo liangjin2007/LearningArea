@@ -409,8 +409,14 @@ uv run isaaclab train
 
 
 ### Train a Robot Arm
-Vial Pick-and-Place
-
+https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/index.html
+```
+IsaacLab 3.1.0
+SO101 Vial Pick-and-Place
+https://github.com/isaac-sim/IsaacLabTutorial
+branch learning-path
+需要一步步把一些代码加上去
+```
 
 
 #### IsaacLab-Arena v0.4
