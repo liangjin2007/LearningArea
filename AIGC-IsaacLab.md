@@ -572,7 +572,7 @@ event -> 修改vial的质量，变化质量用来做domain randomization(Sim to 
 
 
 ### Train a Teacher Policy
-<detials>
+<details>
 <summary>训练教师步骤</summary>    
 ```
 Teacher policy训练时好像没有玩不相机等数据吧？它的训练数据是怎么样的？
