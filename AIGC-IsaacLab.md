@@ -734,8 +734,29 @@ grep '^SO101_EVAL_RESULT=' evaluation-results/student.log
 
 
 ## 3.Transfer_Policies_From_Simulation_to_Reality
+IsaacLabTutorial文档只是介绍了sim2real的gap以及一般如何解决gap，没有具体的代码示例。
+
 - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/index.html
 <img width="323" height="433" alt="image" src="https://github.com/user-attachments/assets/c2f1a1ee-36c8-4005-a030-4a741f7a4b19" />
+
+```
+Training in Simulation vs Zero-Shot Deployment
+```
+
+Reality Gap 来源
+
+减小Reality Gap的方法
+```
+Simulation Enhancement: These techniques focus on adjusting the fidelity of simulations to better-match real-world conditions. This includes methods like domain randomization and point cloud perturbations.
+
+Real-World Data Integration: These methods incorporate real-world data into simulations to make them more accurate, such as actuator modeling or world models.
+
+Policy Robustness: These methods aim to create policies that are more resilient to differences between simulation and reality. This includes techniques like regularization and leveraging privileged information.
+```
+<img width="279" height="619" alt="image" src="https://github.com/user-attachments/assets/0c4fdc7c-7550-43dd-990e-4b70f3a7159e" />
+
+
+
 
 - https://aws.amazon.com/cn/blogs/china/lerobot-robotic-arm-end-to-end-guide-from-data-collection-cloud-training-to-edge-inference/
 - https://github.com/StoneT2000/lerobot-sim2real
