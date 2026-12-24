@@ -472,4 +472,4 @@ uv run --extra wandb
 
 - https://aws.amazon.com/cn/blogs/china/lerobot-robotic-arm-end-to-end-guide-from-data-collection-cloud-training-to-edge-inference/
 - https://github.com/StoneT2000/lerobot-sim2real
-
+- https://github.com/StoneT2000/lerobot-sim2real/blob/main/docs/zero_shot_rgb_sim2real.md
