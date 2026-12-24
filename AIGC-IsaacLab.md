@@ -756,10 +756,3 @@ Policy Robustness: These methods aim to create policies that are more resilient 
 <img width="279" height="619" alt="image" src="https://github.com/user-attachments/assets/0c4fdc7c-7550-43dd-990e-4b70f3a7159e" />
 
 
-
-
-- https://aws.amazon.com/cn/blogs/china/lerobot-robotic-arm-end-to-end-guide-from-data-collection-cloud-training-to-edge-inference/
-- https://github.com/StoneT2000/lerobot-sim2real
-- https://github.com/StoneT2000/lerobot-sim2real/blob/main/docs/zero_shot_rgb_sim2real.md
-- https://develop.realman-robotics.com/robot/demo/python/simpleProcess/
-- https://www.csdn.net/detail/weixin_33309048/240309
