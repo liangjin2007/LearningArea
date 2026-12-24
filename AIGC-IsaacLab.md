@@ -460,7 +460,6 @@ branch learning-path 基础脚手架， 需要一步步把一些代码加上去
 uv run --extra video
 uv run --extra ovrtx
 uv run --extra wandb
-
 ```
 
 
