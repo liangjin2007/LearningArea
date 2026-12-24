@@ -450,19 +450,272 @@ Python callers set builder options directly on ArenaEnvBuilderCfg. Runner script
 https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/index.html
 <img width="332" height="282" alt="image" src="https://github.com/user-attachments/assets/dea54373-5290-4278-b475-971e6182c1fd" />
 <img width="1100" height="370" alt="image" src="https://github.com/user-attachments/assets/303473aa-0513-45bc-9177-c31b379d475b" />
+<img width="4096" height="2847" alt="image" src="https://github.com/user-attachments/assets/87120c46-e000-487a-b57b-750dd3eebb62" />
 
+
+### Project Setup and SO-101 Robot
 ```
-IsaacLab 3.1.0
-SO101 Vial Pick-and-Place task
-源码 https://github.com/isaac-sim/IsaacLabTutorial
+环境：IsaacLab 3.1.0
+任务： SO101 Vial Pick-and-Place task
+源码： https://github.com/isaac-sim/IsaacLabTutorial
+
 branch learning-path 基础脚手架， 需要一步步把一些代码加上去
-我还是直接选择 git checkout so101-reference 这个是已经把需要的代码加上了的branch。
+branch so101-reference git checkout so101-reference 这个是已经把需要的代码加上了的branch。
+
+// 安装extra包
 uv run --extra video
 uv run --extra ovrtx
 uv run --extra wandb
+
+// 缺scripts/list_envs.py:   cp ~/Desktop/IsaacTest/Test/scripts/list_envs.py ./scripts/list_envs.py
+执行list_envs.py查询任务
+uv run python scripts/list_envs.py --show_presets
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.place_vial.config.so101.env_cfg:SO101VialEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.place_vial.config.so101.camera_env_cfg:SO101VialCameraEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:InspectEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:BaseEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:BalanceEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:BalanceHeadEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:TrackingEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:WalkEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:LessSlipEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:RoughEnvCfg
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                                                     Available Environments in Isaac Lab                                                                                                      |
++--------+---------------------------------------+---------------------------------+--------------------------------------------------------------------------------------+--------------+-----------------------------------------------------+
+| S. No. | Task Name                             | Entry Point                     | Config                                                                               | RL Libraries | Presets                                             |
++--------+---------------------------------------+---------------------------------+--------------------------------------------------------------------------------------+--------------+-----------------------------------------------------+
+|   1    | IsaacTutorial-Place-Vial-SO101        | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.place_vial.config.so101.env_cfg:SO101VialEnvCfg              | rsl_rl       | physics: newton_mjwarp, physx                       |
+|        |                                       |                                 |                                                                                      |              | domain: newton_mjwarp, physx, sim2real              |
+|   2    | IsaacTutorial-Place-Vial-SO101-Camera | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.place_vial.config.so101.camera_env_cfg:SO101VialCameraEnvCfg | rsl_rl       | physics: newton_mjwarp, physx                       |
+|        |                                       |                                 |                                                                                      |              | renderer: isaacsim_rtx, newton_renderer, ovrtx, rtx |
+|        |                                       |                                 |                                                                                      |              | domain: newton_mjwarp, physx, sim2real              |
+|   3    | Course-Microduck-Inspect-v0           | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:InspectEnvCfg              | rsl_rl       | domain: backlash                                    |
+|   4    | Course-Microduck-Passive-v0           | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:BaseEnvCfg                 | rsl_rl       | domain: backlash                                    |
+|   5    | Course-Microduck-Balance-v0           | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:BalanceEnvCfg              | rsl_rl       | domain: backlash                                    |
+|   6    | Course-Microduck-BalanceHead-v0       | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:BalanceHeadEnvCfg          | rsl_rl       | domain: backlash                                    |
+|   7    | Course-Microduck-Track-v0             | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:TrackingEnvCfg             | rsl_rl       | domain: backlash                                    |
+|   8    | Course-Microduck-Walk-v0              | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:WalkEnvCfg                 | rsl_rl       | domain: backlash                                    |
+|   9    | Course-Microduck-LessSlip-v0          | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:LessSlipEnvCfg             | rsl_rl       | domain: backlash                                    |
+|   10   | Course-Microduck-Rough-v0             | isaaclab.envs:ManagerBasedRLEnv | isaaclab_tutorial.tasks.velocity.config.microduck.env_cfg:RoughEnvCfg                | rsl_rl       | domain: backlash                                    |
++--------+---------------------------------------+---------------------------------+--------------------------------------------------------------------------------------+--------------+-----------------------------------------------------+
+
+
+Inspect the Robot
+
+    uv run --extra video isaaclab zero_agent \
+      --task IsaacTutorial-Place-Vial-SO101 \
+      --num_envs 1 \
+      --max_steps 120 \
+      --video --video_length 120 \
+      --visualizer newton_gl \
+      presets=newton_mjwarp
+    结果:
+    [INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
+    +-------------------------+
+    | Active Curriculum Terms |
+    +-------------+-----------+
+    |    Index    | Name      |
+    +-------------+-----------+
+    +-------------+-----------+
+    
+    [INFO]: Completed setting up the environment...
+    [INFO]: Gym observation space: Dict('critic': Box(-inf, inf, (1, 63), float32), 'policy': Box(-inf, inf, (1, 60), float32))
+    [INFO]: Gym action space: Box(-inf, inf, (1, 6), float32)
+    [INFO] Zero agent is running, press Ctrl+C to exit...
+    CUDA graph took: Last: 0.301612 s, Mean: 0.301612 s, Std: 0.000000 s, N: 1
+    Warp CUDA error 304: OS call failed or operation not supported on this OS (in function wp_cuda_graphics_register_gl_buffer, /builds/omniverse/warp/warp/native/warp.cu:5777)
+    Warp UserWarning: Could not register GL buffer since CUDA/OpenGL interoperability is not available. Falling back to copy operations between the Warp array and the OpenGL buffer.
+    
+    具体上面这些维度的具体解释：
+        env.observation_space 打印的是 Gymnasium 的空间定义（space schema），不是实际观测值：
+        Dict(
+          'critic': Box(-inf, inf, (1, 63), float32),
+          'policy': Box(-inf, inf, (1, 60), float32)
+        )
+        逐项解释：
+        - Dict：任务在 ObservationsCfg 里定义了两个观测组：policy 和 critic，所以环境观测空间是字典。
+        - policy：给 actor 用的观测。
+        - critic：给训练时 critic 用的特权观测，比 policy 多一个 3 维的 jaw_contact_flags（夹爪接触标志），所以是 60 + 3 = 63 维。
+        - Box(-inf, inf, (1, 60), float32)：表示每个观测组的观测是一个 60 维 float32 向量，取值范围未设上下界（Isaac Lab manager-based env 默认统一用 low=-inf, high=inf 的 Box）。
+        - 开头的 1：来自 --num_envs 1。因为观测空间按 batch 维度打包，所以 shape 是 (num_envs, obs_dim) = (1, 60)。如果 --num_envs 1024，就会显示 (1024, 60)。
+        - 为什么是 Box 而不是 Tensor：Gymnasium 观测空间只有 Box/Dict/Tuple/Discrete 等标准类型；连续向量观测总是用 Box 表示。真实跑起来 env.step() 返回的观测是对应形状的 PyTorch tensor，而不是空间对象。
+
+  Video存哪去了。./logs/...
 ```
 
 
+
+### Vial and Rack Scene
+```
+修改SO101SceneCfg来
+    添加动态对象vial and rack
+    添加静态对象desk
+    添加contact sensors
+添加启动startup事件，留着actions为空，下一课处理。
+event -> 修改vial的质量，变化质量用来做domain randomization(Sim to Ready)
+翻译成中文看起来更快
+```
+### Running Simple Agents （zero_agent和random_agent）
+```
+场景中现在有机器人、小瓶和试管架。在训练策略之前，我们先为机器人添加动作空间，并检查环境能否执行步进（step）和重置（reset）
+我们会使用两个简单智能体：一个始终发送零动作，另一个发送随机动作。
+```
+<img width="640" height="1066" alt="image" src="https://github.com/user-attachments/assets/f019872d-8d83-4c78-b4ac-d5a7efa08ee1" />
+
+### Train a Teacher Policy
+```
+Teacher policy训练时好像没有玩不相机等数据吧？它的训练数据是怎么样的？
+对，教师策略没有用相机图像，也没用本体感觉（proprioception）——它直接用仿真里的特权状态（privileged state）当输入。
+
+教师观测（policy 组，共 60 个值，来自第 5 课）
+
+joint_pos、joint_vel、joint_target：各 6 个关节值，单位弧度
+previous_action：上一步的 6 维动作
+end_effector：夹爪相对机器人基座的位姿与运动（13 个值）
+vial：小瓶相对机器人基座的位姿与运动（13 个值）
+vial_in_rack：小瓶在试管架坐标系中的 3 个位置坐标
+placement：4 个量（到最近孔的水平距离、最低高度、直立度、线速度）
+progress：3 个锁存的抓取/提起/插入标志
+Critic 另有 contact 3 个夹爪接触标志（共 63 个值），只用于训练时的价值估计，不进入教师动作。
+
+它的训练数据怎么来
+
+完全是仿真自采数据：4096 个并行环境，PPO 在策略上采样，每个环境每次迭代采 64 步，最多 800 次迭代（约 4096×64×800 步的轨迹）。
+起始状态来自重置数据集（经过物理验证的保存状态），训练时按 ALL_PHASES 在八个阶段（approach、pregrasp、grasp、lift、reorient、transport、insert、release）等概率采样，所以教师能从任务中途开始练习。
+每次启动时随机化小瓶的摩擦、恢复系数和质量（质量 0.015–0.025 kg）。
+反馈信号来自奖励函数（接近进度、持瓶目标、里程碑、成功、丢失小瓶、动作变化/关节速度/限位惩罚）和终止条件（成功、掉落、越界、机器人异常、超时）。
+训练完成后，教师只作为“标签器”：在蒸馏时读取这些状态并输出目标动作，学生用腕部相机+关节状态去模仿它。
+简言之：教师的训练数据是仿真生成的（状态、动作、奖励组成的轨迹），不含任何图像；相机数据只出现在学生阶段。
+```
+
+- 请问八个阶段是不是有文件来指定那个阶段的姿势或者轨迹？
+```
+有，但要分开看：八个阶段的名称和采样权重在代码里，具体姿势在数据集文件里，而生成这些姿势的轨迹脚本也在仓库里。
+
+阶段定义：src/isaaclab_tutorial/tasks/place_vial/reset/dataset.py:16 的 PHASE_NAMES（approach/pregrasp/grasp/lift/reorient/transport/insert/release）。
+采样权重：reset/curriculum.py:9 的 CANONICAL_START 和 :12 的 ALL_PHASES。
+姿势/状态数据：src/isaaclab_tutorial/assets/reset_poses.pt（assets/__init__.py:10 的 RESET_DATASET）。它是 torch.save 的二进制数据集，不是文本文件。每行保存 joint_position(6)、joint_target(6)、vial_pose(7)、phase、difficulty、grasped、lifted；生成器默认每阶段 128 条，共 8×128=1024 条。
+生成脚本：reset/generator.py。它从 home 出发在仿真里执行任务轨迹，按 difficulty = (phase + segment_fraction)/7 分段采样并做物理校验后保存。阶段 3–7 还参考了硬编码的“真实机器人成功片段”路点 WORKSHOP_TASK_WAYPOINTS（generator.py:119），再结合 IK 和插值执行。
+读取使用：mdp/events.py:46 的 ResetFromDataset 在每个 reset 时按 phase_weights 选一行，恢复机器人关节位置/目标、小瓶位姿等。
+所以数据集里没有完整轨迹，只有每个阶段的代表性起始状态；完整轨迹是 generator.py 生成时临时执行出来的。另外注意一个小不一致：curriculum.py 注释把 phase 0 叫 “home”，而 dataset.py 里叫 “approach”。
+```
+
+- 训练指令
+```
+uv run isaaclab train                   \
+  --rl_library rsl_rl                   \
+  --task IsaacTutorial-Place-Vial-SO101 \
+  --num_envs 4096                       \
+  --run_name state-teacher presets=newton_mjwarp
+```
+
+- Tensorboard
+
+- View the Teacher Policy in Action
+```
+uv run --extra video                    \
+  isaaclab play                         \
+  --rl_library rsl_rl                   \
+  --task IsaacTutorial-Place-Vial-SO101 \
+  --num_envs 16                         \
+  --seed 42                             \
+  --checkpoint latest                   \
+  --video --video_length 900            \
+  --visualizer newton                   \
+  presets=newton_mjwarp                 \
+  env.sim.default_visualizer_cfg.eye='[2.5,-3.0,2.5]' \
+  env.sim.default_visualizer_cfg.lookat='[0.19,0.02,0.075]'
+```
+
+- Evaluate the Teacher Policy
+```
+uv run isaaclab play                                                             \
+  --rl_library rsl_rl                                                            \
+  --task IsaacTutorial-Place-Vial-SO101                                          \
+  --num_envs 1024 --seed 42                                                      \
+  --checkpoint "$TEACHER_CHECKPOINT"                                             \
+  --device cuda:0 --visualizer none                                              \
+  --external_callback isaaclab_tutorial.utils.evaluation.install_episode_counter \
+  presets=newton_mjwarp
+```
+
+## 蒸馏学生策略
+我们已经到了训练 SO-101 抓取小瓶并将其放入试管架的最终阶段。教师策略利用仿真中的**特权信息**学会了这项任务。**真实机器人无法直接从仿真器读取小瓶的位置**，因此我们来训练一个学生策略，它使用腕部相机图像和机器人的关节状态，这两者在 SO-101 上都 readily 可得。
+<img width="1100" height="921" alt="image" src="https://github.com/user-attachments/assets/6149b9b4-4032-4394-8b7b-f191caa914dc" />
+
+```
+为了蒸馏，一个单独的 teacher_state 观测组被添加到相机环境中。它让教师比学生看到更多信息，从而能为学生的训练状态打标签。在蒸馏中，我们训练学生匹配教师的行为。
+
+识别可部署的学生输入
+
+在训练之前，列出 wrist_rgb 和 proprioception 中学生能在真实 SO-101 上获得的输入。teacher_state 中哪些信息依赖于仿真？解释为什么 teacher_state 可以为学生的训练状态打标签，但不能作为硬件上的学生输入。
+
+学生接收连续两帧 RGB 图像，从而获得较短的视觉历史。标称任务会施加图像和本体感觉噪声。可选的 sim2real 预设会增加相机安装、内参、外观和物理变化；请将其与在同一物理预设下训练的教师一起使用。
+
+训练期间，学生在环境中采取动作。教师看到这些动作到达的状态，并提供它会选择的动作。学生使用配置中显示的均方误差损失（loss_type="mse"）学习匹配这些动作。
+```
+- 训练学生
+```
+TEACHER_CHECKPOINT=logs/rsl_rl/so101_vial_state/.../MODEL.pt
+
+uv run isaaclab train                          \
+  --rl_library rsl_rl                          \
+  --task IsaacTutorial-Place-Vial-SO101-Camera \
+  --num_envs 1024                              \
+  --max_iterations 1600                        \
+  --run_name distillation                      \
+  --checkpoint "$TEACHER_CHECKPOINT"           \
+  presets=newton_mjwarp,newton_renderer
+```
+
+- 查看学生策略
+```
+STUDENT_CHECKPOINT=logs/rsl_rl/so101_vial_camera_distillation/.../MODEL.pt
+uv run --extra video                           \
+  isaaclab play                                \
+  --rl_library rsl_rl                          \
+  --task IsaacTutorial-Place-Vial-SO101-Camera \
+  --num_envs 16                                \
+  --seed 42                                    \
+  --checkpoint "$STUDENT_CHECKPOINT"           \
+  --video --video_length 900                   \
+  --visualizer newton                          \
+  presets=newton_mjwarp,newton_renderer        \
+  env.sim.default_visualizer_cfg.eye='[2.5,-3.0,2.5]' \
+  env.sim.default_visualizer_cfg.lookat='[0.19,0.02,0.075]'
+```
+
+- 评估学生策略
+1.运行评估
+```
+mkdir -p evaluation-results
+set -o pipefail
+
+uv run isaaclab play                                                             \
+  --rl_library rsl_rl                                                            \
+  --task IsaacTutorial-Place-Vial-SO101-Camera                                   \
+  --num_envs 1024 --seed 42                                                      \
+  --checkpoint "$STUDENT_CHECKPOINT"                                             \
+  --device cuda:0 --visualizer none                                              \
+  --external_callback isaaclab_tutorial.utils.evaluation.install_episode_counter \
+  presets=newton_mjwarp,newton_renderer                                          \
+  2>&1 | tee evaluation-results/student.log
+```
+2.回放结束后，在保存的终端日志中查找摘要：
+```
+grep '^SO101_EVAL_RESULT=' evaluation-results/student.log
+```
+
+- 分析学生的结果
+```
+此比较对两个策略都使用种子 42 和默认物理预设。学生在 1024 个环境下训练了 1600 次迭代，在 RTX PRO 6000 Blackwell Max-Q 上约耗时 28 分钟。它从教师的最终 model_799.pt 检查点学习。
+
+提前提醒：你自己的结果可能会略有不同，这是正常的。训练涉及随机性。重要的是在相同的评估下比较你的教师和学生。记录每个策略的检查点路径、种子和项目提交号，以便之后追溯结果。
+
+学生的 model_1599.pt 在 1,024 个回合中成功了 1,014 个，成功率为 99.02%。教师成功了 1,020 次，因此学生少完成了 6 次放置：在这对评估中差距为 0.59 个百分点。
+
+```
 
 
 ## 3.Transfer_Policies_From_Simulation_to_Reality
@@ -473,3 +726,4 @@ uv run --extra wandb
 - https://github.com/StoneT2000/lerobot-sim2real
 - https://github.com/StoneT2000/lerobot-sim2real/blob/main/docs/zero_shot_rgb_sim2real.md
 - https://develop.realman-robotics.com/robot/demo/python/simpleProcess/
+- https://www.csdn.net/detail/weixin_33309048/240309
