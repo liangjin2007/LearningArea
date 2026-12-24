@@ -574,6 +574,7 @@ event -> 修改vial的质量，变化质量用来做domain randomization(Sim to 
 ### Train a Teacher Policy
 <details>
 <summary>训练教师步骤</summary>    
+
 ```
 Teacher policy训练时好像没有玩不相机等数据吧？它的训练数据是怎么样的？
 对，教师策略没有用相机图像，也没用本体感觉（proprioception）——它直接用仿真里的特权状态（privileged state）当输入。
@@ -619,9 +620,6 @@ uv run isaaclab train                   \
   --num_envs 4096                       \
   --run_name state-teacher presets=newton_mjwarp
 ```
-
-- Tensorboard
-
 - View the Teacher Policy in Action
 ```
 uv run --extra video                    \
@@ -652,12 +650,14 @@ uv run isaaclab play                                                            
 </details>
 
 
-### 训练学生策略
+### Train a Student Policy
+
+<img width="1100" height="921" alt="image" src="https://github.com/user-attachments/assets/6149b9b4-4032-4394-8b7b-f191caa914dc" />
+
 <details>
 <summary> 训练学生策略步骤 </summary>
 
 我们已经到了训练 SO-101 抓取小瓶并将其放入试管架的最终阶段。教师策略利用仿真中的**特权信息**学会了这项任务。**真实机器人无法直接从仿真器读取小瓶的位置**，因此我们来训练一个学生策略，它使用腕部相机图像和机器人的关节状态，这两者在 SO-101 上都 readily 可得。
-<img width="1100" height="921" alt="image" src="https://github.com/user-attachments/assets/6149b9b4-4032-4394-8b7b-f191caa914dc" />
 
 ```
 为了蒸馏，一个单独的 teacher_state 观测组被添加到相机环境中。它让教师比学生看到更多信息，从而能为学生的训练状态打标签。在蒸馏中，我们训练学生匹配教师的行为。
@@ -729,9 +729,9 @@ grep '^SO101_EVAL_RESULT=' evaluation-results/student.log
 提前提醒：你自己的结果可能会略有不同，这是正常的。训练涉及随机性。重要的是在相同的评估下比较你的教师和学生。记录每个策略的检查点路径、种子和项目提交号，以便之后追溯结果。
 
 学生的 model_1599.pt 在 1,024 个回合中成功了 1,014 个，成功率为 99.02%。教师成功了 1,020 次，因此学生少完成了 6 次放置：在这对评估中差距为 0.59 个百分点。
-
 ```
 </details>
+
 
 ## 3.Transfer_Policies_From_Simulation_to_Reality
 - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/index.html
