@@ -448,14 +448,27 @@ Python callers set builder options directly on ArenaEnvBuilderCfg. Runner script
 
 ## 2.Train_a_Robot_Arm
 https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-robot-arm/index.html
+<img width="332" height="282" alt="image" src="https://github.com/user-attachments/assets/dea54373-5290-4278-b475-971e6182c1fd" />
+<img width="1100" height="370" alt="image" src="https://github.com/user-attachments/assets/303473aa-0513-45bc-9177-c31b379d475b" />
+
 ```
 IsaacLab 3.1.0
-SO101 Vial Pick-and-Place
-https://github.com/isaac-sim/IsaacLabTutorial
-branch learning-path
-需要一步步把一些代码加上去
+SO101 Vial Pick-and-Place task
+源码 https://github.com/isaac-sim/IsaacLabTutorial
+branch learning-path 基础脚手架， 需要一步步把一些代码加上去
+我还是直接选择 git checkout so101-reference 这个是已经把需要的代码加上了的branch。
+uv run --extra video
+uv run --extra ovrtx
+uv run --extra wandb
+
 ```
 
+
+
+
 ## 3.Transfer_Policies_From_Simulation_to_Reality
+- https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/index.html
+<img width="323" height="433" alt="image" src="https://github.com/user-attachments/assets/c2f1a1ee-36c8-4005-a030-4a741f7a4b19" />
+
 
 
