@@ -470,5 +470,6 @@ uv run --extra wandb
 - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/index.html
 <img width="323" height="433" alt="image" src="https://github.com/user-attachments/assets/c2f1a1ee-36c8-4005-a030-4a741f7a4b19" />
 
-
+- https://aws.amazon.com/cn/blogs/china/lerobot-robotic-arm-end-to-end-guide-from-data-collection-cloud-training-to-edge-inference/
+- https://github.com/StoneT2000/lerobot-sim2real
 
