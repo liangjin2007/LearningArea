@@ -454,6 +454,9 @@ https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/late
 
 
 ### Project Setup and SO-101 Robot
+<details>
+<summary>项目设置步骤</summary>    
+
 ```
 环境：IsaacLab 3.1.0
 任务： SO101 Vial Pick-and-Place task
@@ -563,7 +566,14 @@ event -> 修改vial的质量，变化质量用来做domain randomization(Sim to 
 ```
 <img width="640" height="1066" alt="image" src="https://github.com/user-attachments/assets/f019872d-8d83-4c78-b4ac-d5a7efa08ee1" />
 
+</details>
+
+
+
+
 ### Train a Teacher Policy
+<detials>
+<summary>训练教师步骤</summary>    
 ```
 Teacher policy训练时好像没有玩不相机等数据吧？它的训练数据是怎么样的？
 对，教师策略没有用相机图像，也没用本体感觉（proprioception）——它直接用仿真里的特权状态（privileged state）当输入。
@@ -639,8 +649,14 @@ uv run isaaclab play                                                            
   --external_callback isaaclab_tutorial.utils.evaluation.install_episode_counter \
   presets=newton_mjwarp
 ```
+</details>
 
-## 蒸馏学生策略
+
+
+### 训练学生策略
+<detals>
+<summary> 训练学生策略步骤 </summary>
+
 我们已经到了训练 SO-101 抓取小瓶并将其放入试管架的最终阶段。教师策略利用仿真中的**特权信息**学会了这项任务。**真实机器人无法直接从仿真器读取小瓶的位置**，因此我们来训练一个学生策略，它使用腕部相机图像和机器人的关节状态，这两者在 SO-101 上都 readily 可得。
 <img width="1100" height="921" alt="image" src="https://github.com/user-attachments/assets/6149b9b4-4032-4394-8b7b-f191caa914dc" />
 
@@ -716,7 +732,7 @@ grep '^SO101_EVAL_RESULT=' evaluation-results/student.log
 学生的 model_1599.pt 在 1,024 个回合中成功了 1,014 个，成功率为 99.02%。教师成功了 1,020 次，因此学生少完成了 6 次放置：在这对评估中差距为 0.59 个百分点。
 
 ```
-
+</details>
 
 ## 3.Transfer_Policies_From_Simulation_to_Reality
 - https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/index.html
