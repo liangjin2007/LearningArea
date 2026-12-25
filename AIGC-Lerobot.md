@@ -2,6 +2,7 @@
 
 - [1.Lerobot](#1Lerobot)
 - [2.Linker-Lerobot](#2Linker-Lerobot)
+- [3.基于Lerobot的研发](#3基于Lerobot的研发)
 
 ## 1.Lerobot
 - https://huggingface.co/docs/lerobot/installation?create_venv=conda
@@ -57,13 +58,13 @@ Step 4: Extras
 
 
 #### LeRobotDataset v3.0 https://huggingface.co/docs/lerobot/lerobot-dataset-v3
+**Lerobot数据集标签页** https://huggingface.co/datasets?other=LeRobot
 ```
 LeRobotDataset v3.0 is a standardized format for robot learning data. It provides unified access to multi-modal time-series data, sensorimotor signals and multi‑camera video, as well as rich metadata for indexing, search, and visualization on the Hugging Face Hub.
 
 可在huggingface网页上可视化，比如：https://huggingface.co/spaces/lerobot/visualize_dataset?path=/lerobot/svla_so101_pickplace/episode_0
 ```
 
-- Lerobot数据集标签页 https://huggingface.co/datasets?other=LeRobot
 ```
 看了一下目前上面有90734个数据集
 ```
@@ -386,6 +387,7 @@ lerobot-train \
 
 ## 2.Linker-Lerobot 
 
+### 2.1. linker-lerobot与lerobotv0.6.1的对比
 <details> 
 <summary>linker-lerobot与lerobotv0.6.1对比</summary>summary>
 - https://github.com/linkerbot-org/linker-lerobot
@@ -448,3 +450,45 @@ lerobot-train \
 - 代码结构图
 <img width="2700" height="2340" alt="code-structure" src="https://github.com/user-attachments/assets/4670b411-90f8-49e6-9986-e6f137bcb879" />
 </details>
+
+
+### 2.2.linker-lerobot在wsl2上的安装
+```
+vscode安装wsl扩展，然后Ctrl+Shift+P选择connect to WSL，然后再Open Folder就会显示wsl2上的文件夹。
+```
+
+```
+2. 执行 scripts/install_host_dependencies.sh 安装 ROS 2 Jazzy 和系统依赖。
+bash scripts/install_host_dependencies.sh
+3. 加载 ~/miniforge3 并执行 scripts/install.sh --profile full（或 core）。
+4. 激活环境并运行自检。
+5. 构建前端并启动 mock 工作台验证。
+6. 有训练需求再安装 linker-lerobot-policy 环境。
+7. 硬件/SDK/标定和站点配置放到最后，在仓库目录外保存站点与数据。
+```
+
+
+
+
+
+
+
+## 3.基于Lerobot的研发
+- API https://huggingface.co/docs/lerobot/zh/api/robots
+- 文档 https://huggingface.co/docs/lerobot/installation?create_venv=conda
+- 数据集 https://huggingface.co/datasets/RealmanRobot/RealSource-World
+- https://github.com/Humble2Full/lerobot-realman-vla
+- https://github.com/linkerbot-org/linker-lerobot
+### 睿尔曼机械臂  
+- 机器人USD仓库 https://github.com/fiveages-sim/robot_usds.git
+- Realman官方的 https://github.com/RealManRobot/rm_models.git
+
+
+
+
+
+
+
+
+
+
