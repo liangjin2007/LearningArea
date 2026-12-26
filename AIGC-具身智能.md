@@ -75,3 +75,8 @@ System 1：DiT 与动作流匹配
 ```
 </details>
 
+## WAM
+https://github.com/OpenMOSS/Awesome-WAM
+<img width="4429" height="2990" alt="image" src="https://github.com/user-attachments/assets/a515a8aa-3738-4126-b5b4-69d7ac772a76" />
+
+```
